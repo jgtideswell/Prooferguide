@@ -4,8 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ProoferGuide | Dough Proofer & Fermentation Box Spec Index</title>
-  <meta name="description" content="Compare dough proofing boxes, starter warmers, and fermentation chambers side-by-side. Verifiable internal usable dimensions, temperature controls, and vessel clearance specs.">
-  
+  <meta name="description" content="Compare dough proofing boxes, starter warmers, and fermentation chambers side-by-side. Verifiable internal usable dimensions, temperature controls, DDT calculator, and 30+ setup guides.">
+  <link rel="canonical" href="http://prooferguide.com/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="http://prooferguide.com/">
+  <meta property="og:title" content="ProoferGuide | Dough Proofer & Fermentation Box Spec Index">
+  <meta property="og:description" content="Compare active proofing chambers, sourdough starter warmers, and fermentation equipment with hands-on specs, DDT water temp calculator, and comprehensive setup guides.">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="http://prooferguide.com/">
+  <meta name="twitter:title" content="ProoferGuide | Dough Proofer & Fermentation Box Spec Index">
+  <meta name="twitter:description" content="Hands-on equipment specs, DDT calculator, and 30+ guides for sourdough, brioche, and pizza dough proofing chambers.">
+
+  <!-- Favicon (Inline Golden Wheat Loaf SVG) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23231B17'/><path d='M8 20c0-6 4-11 8-11s8 5 8 11H8z' fill='%23C86D3B'/><path d='M12 16c1-2 2-3 4-3s3 1 4 3' stroke='%23FAF8F5' stroke-width='2' stroke-linecap='round'/></svg>">
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -26,6 +42,59 @@
       }
     }
   </script>
+
+  <!-- Structured Data: WebApplication Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Dough Fermentation & Desired Dough Temperature (DDT) Calculator",
+    "url": "http://prooferguide.com/#calculator",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires JavaScript",
+    "description": "Interactive baker's calculator computing bulk fermentation timing, water temperature requirements via the DDT formula, and chamber humidity guidelines.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <!-- Structured Data: FAQPage Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why shouldn't I just use my home oven with the light turned on?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "An incandescent oven light inside an insulated oven cavity can easily drive temperatures above 100°F–113°F (38°C–45°C), which degrades gluten, kills delicate wild yeast, and over-liquefies starter enzymes."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do seedling heating mats work for sourdough proofing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Seedling mats only heat from the bottom without ambient air sensing. In cool kitchens, the bowl bottom can scorch at 95°F while the top surface stays dormant at 65°F, creating uneven fermentation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between bulk fermentation and final proofing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Bulk fermentation is the initial rise where flavor, acidity, and gas development occur before shaping. Final proofing is the bench rest after shaping into bannetons or loaf pans before baking."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body class="bg-brand-50 text-brand-900 font-sans antialiased min-h-screen flex flex-col">
 
@@ -33,14 +102,15 @@
   <header class="border-b border-stone-200 bg-white sticky top-0 z-30 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       <div class="flex items-center gap-2">
-        <a href="/" class="text-2xl font-black tracking-tight text-brand-900">Proofer<span class="text-brand-accent">Guide</span></a>
+        <a href="http://prooferguide.com/" class="text-2xl font-black tracking-tight text-brand-900">Proofer<span class="text-brand-accent">Guide</span></a>
         <span class="text-[10px] font-bold uppercase tracking-wider bg-stone-100 text-stone-600 px-2 py-0.5 rounded border border-stone-300">Spec Index</span>
       </div>
-      <nav class="flex items-center gap-4 sm:gap-6 text-sm font-medium text-stone-700">
+      <nav class="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm font-medium text-stone-700">
         <a href="#matrix" class="hover:text-brand-accent transition">Comparison Matrix</a>
-        <a href="#fit-guide" class="hover:text-brand-accent transition">Buying Nuances</a>
-        <a href="#buying-guide" class="hover:text-brand-accent transition">Guide</a>
-        <a href="#compliance" class="hover:text-brand-accent transition text-xs text-stone-500">Legal & Policies</a>
+        <a href="#calculator" class="hover:text-brand-accent transition hidden sm:inline-block">DDT Calculator</a>
+        <a href="#fit-guide" class="hover:text-brand-accent transition hidden md:inline-block">Buying Nuances</a>
+        <a href="#buying-guide" class="hover:text-brand-accent transition hidden lg:inline-block">Guide</a>
+        <a href="http://prooferguide.com/guides/" class="text-brand-accent bg-brand-accent/10 hover:bg-brand-accent/20 px-3 py-1 rounded-lg font-bold transition">Guides Index →</a>
       </nav>
     </div>
   </header>
@@ -65,8 +135,16 @@
         Compare active proofing chambers, starter warmers, and passive bulk fermentation trays side-by-side with our hands-on evaluation.
       </p>
 
+      <div class="mt-4 flex flex-wrap justify-center items-center gap-4 text-xs font-semibold text-stone-600">
+        <span class="flex items-center gap-1.5">✓ Hands-On Hardware Specs</span>
+        <span class="flex items-center gap-1.5">✓ Interactive DDT & Proofing Calculator</span>
+        <a href="http://prooferguide.com/guides/" class="flex items-center gap-1 text-brand-accent font-bold hover:underline">
+          <span>📚 Browse 30+ Proofing & Apparatus Guides →</span>
+        </a>
+      </div>
+
       <!-- Pre-Click Compliance Disclosure -->
-      <p class="mt-3 text-[11px] text-stone-600">
+      <p class="mt-3 text-[11px] text-stone-500">
         Independent & reader-supported. As an Amazon Associate I earn from qualifying purchases.
       </p>
 
@@ -108,10 +186,10 @@
       </div>
     </section>
 
-    <!-- Comparison Section -->
-    <section id="matrix" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    <!-- Comparison Section (List of Items) -->
+    <section id="matrix" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
       
-      <!-- DESKTOP / LAPTOP VIEW (Hidden on Mobile) -->
+      <!-- DESKTOP / LAPTOP VIEW -->
       <div class="hidden md:block bg-white rounded-xl border border-stone-200 shadow-sm overflow-hidden">
         <table class="w-full text-left text-xs sm:text-sm border-collapse table-fixed" id="comparison-table">
           <colgroup>
@@ -138,7 +216,7 @@
         </table>
       </div>
 
-      <!-- MOBILE CARD FEED VIEW (Hidden on Tablet / Laptop) -->
+      <!-- MOBILE CARD FEED VIEW -->
       <div class="grid grid-cols-1 gap-4 md:hidden" id="mobile-cards-container">
         <!-- Populated by JavaScript -->
       </div>
@@ -146,6 +224,143 @@
       <p class="mt-3 text-right text-[11px] text-stone-500">
         Pricing tiers ($ = under $35, $$ = $35–$75, $$$ = $75–$150, $$$$ = $150–$300, $$$$$ = commercial $300+). Click "View on Amazon" for live prices and stock availability.
       </p>
+    </section>
+
+    <!-- Interactive DDT & Fermentation Calculator Tool Section -->
+    <section id="calculator" class="py-12 bg-white border-y border-stone-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-8">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 mb-3">
+            Interactive Baker's Tool
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-900 tracking-tight">
+            DDT Water Temperature &amp; Proofing Time Calculator
+          </h2>
+          <p class="text-sm sm:text-base text-stone-600 mt-2">
+            Calculate your exact required water temperature using the Desired Dough Temperature (DDT) formula, estimate bulk fermentation hours, and generate proofer settings.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          <!-- Inputs Form -->
+          <div class="lg:col-span-5 bg-brand-50 border border-stone-200 rounded-2xl p-6 shadow-sm space-y-5">
+            <div>
+              <label for="calc-dough" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">
+                Dough Style &amp; Formula
+              </label>
+              <select id="calc-dough" onchange="runCalculator()" class="w-full bg-white border border-stone-300 rounded-lg px-3 py-2 text-sm font-medium text-brand-900 focus:outline-none focus:ring-2 focus:ring-brand-accent">
+                <option value="sourdough" selected>Artisan Sourdough (20% Levain)</option>
+                <option value="yeast-lean">Artisan White (Commercial Yeast 1%)</option>
+                <option value="brioche">Enriched Brioche / Challah (High Butter)</option>
+                <option value="pizza">Neapolitan Pizza Dough (Long Ferment)</option>
+                <option value="rye">100% Whole Rye (High Acid Target)</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="calc-proofer-temp" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">
+                  Proofer / Chamber Temp
+                </label>
+                <select id="calc-proofer-temp" onchange="runCalculator()" class="w-full bg-white border border-stone-300 rounded-lg px-3 py-2 text-sm font-medium text-brand-900 focus:outline-none focus:ring-2 focus:ring-brand-accent">
+                  <option value="68">68°F / 20°C (Slow &amp; Sour)</option>
+                  <option value="72">72°F / 22°C (Moderate)</option>
+                  <option value="78" selected>78°F / 25.5°C (Gold Standard)</option>
+                  <option value="82">82°F / 28°C (Fast Yeast Peak)</option>
+                  <option value="86">86°F / 30°C (Rye / Sourdough Rush)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="calc-rise" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">
+                  Target Bulk Rise (% Volume)
+                </label>
+                <select id="calc-rise" onchange="runCalculator()" class="w-full bg-white border border-stone-300 rounded-lg px-3 py-2 text-sm font-medium text-brand-900 focus:outline-none focus:ring-2 focus:ring-brand-accent">
+                  <option value="35">35% Rise (Cold Retard After)</option>
+                  <option value="50" selected>50% Rise (Standard Sourdough)</option>
+                  <option value="75">75% Rise (Warm Same-Day Bake)</option>
+                  <option value="100">100% Rise (Double - Pan Bread)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="calc-room-temp" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">
+                  Room Temp (°F)
+                </label>
+                <input type="number" id="calc-room-temp" value="70" min="50" max="95" oninput="runCalculator()" class="w-full bg-white border border-stone-300 rounded-lg px-3 py-2 text-sm font-medium text-brand-900 focus:outline-none focus:ring-2 focus:ring-brand-accent">
+              </div>
+
+              <div>
+                <label for="calc-flour-temp" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">
+                  Flour Temp (°F)
+                </label>
+                <input type="number" id="calc-flour-temp" value="68" min="50" max="95" oninput="runCalculator()" class="w-full bg-white border border-stone-300 rounded-lg px-3 py-2 text-sm font-medium text-brand-900 focus:outline-none focus:ring-2 focus:ring-brand-accent">
+              </div>
+            </div>
+
+            <div>
+              <label for="calc-mixing" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">
+                Kneading / Mixing Method (Friction Factor)
+              </label>
+              <select id="calc-mixing" onchange="runCalculator()" class="w-full bg-white border border-stone-300 rounded-lg px-3 py-2 text-sm font-medium text-brand-900 focus:outline-none focus:ring-2 focus:ring-brand-accent">
+                <option value="2" selected>Hand Stretch &amp; Fold / Knead (Friction: ~2°F / 1°C)</option>
+                <option value="8">Stand Mixer Low Speed (Friction: ~8°F / 4°C)</option>
+                <option value="15">Spiral Commercial Mixer (Friction: ~15°F / 8°C)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Real-Time Readout & Recommendations Card -->
+          <div class="lg:col-span-7 bg-brand-900 text-white rounded-2xl p-6 sm:p-8 shadow-xl flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between pb-4 border-b border-stone-800 mb-6">
+                <span class="text-xs uppercase font-bold tracking-widest text-brand-accent">Baker's Proofing Matrix</span>
+                <span id="proof-status-badge" class="px-2.5 py-0.5 rounded text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">
+                  Optimal Activity
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                <div class="bg-stone-800/60 p-4 rounded-xl border border-stone-800">
+                  <span class="text-[11px] uppercase tracking-wider text-stone-400 font-bold block">Req. Water Temp (DDT)</span>
+                  <p id="res-water-temp" class="text-2xl font-black text-brand-accent mt-1">94°F</p>
+                  <p id="res-water-metric" class="text-[11px] text-stone-400 mt-0.5">34°C strike water</p>
+                </div>
+
+                <div class="bg-stone-800/60 p-4 rounded-xl border border-stone-800">
+                  <span class="text-[11px] uppercase tracking-wider text-stone-400 font-bold block">Est. Bulk Rise Time</span>
+                  <p id="res-bulk-time" class="text-2xl font-black text-white mt-1">4.5 hrs</p>
+                  <p id="res-bulk-range" class="text-[11px] text-stone-400 mt-0.5">4h 15m – 4h 45m</p>
+                </div>
+
+                <div class="bg-stone-800/60 p-4 rounded-xl border border-stone-800">
+                  <span class="text-[11px] uppercase tracking-wider text-stone-400 font-bold block">Chamber Target RH</span>
+                  <p id="res-humidity" class="text-2xl font-black text-white mt-1">80% RH</p>
+                  <p id="res-humidity-sub" class="text-[11px] text-stone-400 mt-0.5">Water tray required</p>
+                </div>
+              </div>
+
+              <div id="res-critique" class="text-xs sm:text-sm text-stone-300 leading-relaxed bg-stone-800/40 p-4 rounded-xl border border-stone-800 space-y-2 mb-6">
+                <!-- Injected dynamically via JS -->
+              </div>
+            </div>
+
+            <div id="res-accessory" class="pt-5 border-t border-stone-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="space-y-1">
+                <p id="accessory-title" class="text-sm font-bold text-white">Brød &amp; Taylor Folding Proofer (FP-105)</p>
+                <p id="accessory-desc" class="text-xs text-stone-400">Radiant base plate with included water tray to maintain 80% RH and lock in 78°F bulk fermentation.</p>
+              </div>
+              <a id="accessory-btn" href="https://www.amazon.com/dp/B0BF34DHWK?tag=prooferguide-20" target="_blank" rel="sponsored nofollow noopener" class="whitespace-nowrap px-4 py-2.5 rounded-lg bg-brand-accent hover:bg-brand-accentHover text-white font-bold text-xs tracking-tight text-center transition-all shadow-md">
+                View Proofer on Amazon &rarr;
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
     </section>
 
     <!-- Practical Buying Nuances -->
@@ -286,6 +501,22 @@
       </div>
     </article>
 
+    <!-- Bottom Guides Callout Banner -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+      <div class="p-6 sm:p-8 bg-brand-900 text-white rounded-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl">
+        <div class="space-y-1">
+          <span class="text-xs uppercase font-bold tracking-wider text-brand-accent">Proofing Apparatus Knowledge Base</span>
+          <h3 class="text-xl font-bold text-white tracking-tight">Looking for specific equipment walkthroughs &amp; recipes?</h3>
+          <p class="text-xs sm:text-sm text-stone-300 max-w-xl">
+            Explore our complete directory of 30 specialized setup guides covering Brød &amp; Taylor folding proofer calibration, Sourdough Home schedules, DIY seedling mat builds, and commercial retarder-proofers.
+          </p>
+        </div>
+        <a href="http://prooferguide.com/guides/" class="whitespace-nowrap px-5 py-3 rounded-xl bg-brand-accent hover:bg-brand-accentHover text-white font-bold text-xs tracking-tight transition-all shadow-md">
+          Explore All 30 Guides &rarr;
+        </a>
+      </div>
+    </div>
+
     <!-- Essential Legal & Compliance Disclosures -->
     <section id="compliance" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-t border-stone-200 text-xs text-stone-600 space-y-4">
       <h3 class="font-bold text-stone-800 uppercase tracking-wider text-sm">Policies & Amazon Associate Terms</h3>
@@ -316,9 +547,16 @@
   <!-- Site Footer -->
   <footer class="bg-brand-900 text-stone-300 text-xs py-10 border-t border-stone-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
-      <div class="text-center md:text-left">
+      <div class="text-center md:text-left space-y-2">
         <p class="font-bold text-sm text-white">ProoferGuide.com</p>
-        <p class="mt-1 text-stone-400">Independent hardware spec matrix for artisan bakers.</p>
+        <p class="text-stone-400">Independent hardware spec matrix and proofing apparatus resource for artisan bakers.</p>
+        <div class="flex flex-wrap justify-center md:justify-start gap-4 pt-2 text-xs font-semibold text-stone-400">
+          <a href="http://prooferguide.com/" class="hover:text-white transition">Home</a>
+          <a href="http://prooferguide.com/#calculator" class="hover:text-white transition">DDT Calculator</a>
+          <a href="http://prooferguide.com/#matrix" class="hover:text-white transition">Comparison Matrix</a>
+          <a href="http://prooferguide.com/guides/" class="hover:text-white transition">Proofing Guides Directory</a>
+          <a href="http://prooferguide.com/#compliance" class="hover:text-white transition">Policies</a>
+        </div>
       </div>
       <div class="text-center md:text-right text-stone-400 space-y-1">
         <p>© 2026 ProoferGuide.com. All rights reserved.</p>
@@ -619,7 +857,7 @@
         `;
         tbody.appendChild(row);
 
-        // 2. Render Mobile Stacked Card (No horizontal scroll)
+        // 2. Render Mobile Stacked Card
         const card = document.createElement('div');
         card.className = "bg-white p-4 rounded-xl border border-stone-200 shadow-sm space-y-3";
         card.innerHTML = `
@@ -694,8 +932,114 @@
       renderViews();
     });
 
+    // 3. Interactive DDT & Proofing Time Calculator Logic
+    function runCalculator() {
+      const dough = document.getElementById('calc-dough').value;
+      const prooferTemp = parseInt(document.getElementById('calc-proofer-temp').value, 10);
+      const riseTarget = parseInt(document.getElementById('calc-rise').value, 10);
+      const roomTemp = parseFloat(document.getElementById('calc-room-temp').value) || 70;
+      const flourTemp = parseFloat(document.getElementById('calc-flour-temp').value) || 68;
+      const friction = parseFloat(document.getElementById('calc-mixing').value) || 2;
+
+      // Target DDT: standard sourdough is 78°F, brioche 74°F, rye 84°F, pizza 72°F
+      let targetDDT = 78;
+      if (dough === 'brioche') targetDDT = 74;
+      else if (dough === 'pizza') targetDDT = 72;
+      else if (dough === 'rye') targetDDT = 84;
+      else if (dough === 'yeast-lean') targetDDT = 76;
+
+      // Desired Dough Temp formula for 3-factor calculation:
+      // Water Temp = (3 * DDT) - (Flour Temp + Room Temp + Friction Factor)
+      let waterTemp = Math.round((3 * targetDDT) - (flourTemp + roomTemp + friction));
+      const waterMetric = Math.round((waterTemp - 32) * 5 / 9);
+
+      document.getElementById('res-water-temp').textContent = waterTemp + '°F';
+      document.getElementById('res-water-metric').textContent = waterMetric + '°C strike water';
+
+      // Estimate Bulk Fermentation Hours based on temp & dough style & rise target
+      // Baseline: at 78°F for 50% rise:
+      // Sourdough: ~4.5 hrs
+      // Commercial yeast lean: ~1.5 hrs
+      // Brioche: ~3.0 hrs
+      // Pizza: ~6.0 hrs
+      // Rye: ~2.0 hrs
+      let baseHours = 4.5;
+      if (dough === 'yeast-lean') baseHours = 1.5;
+      else if (dough === 'brioche') baseHours = 3.0;
+      else if (dough === 'pizza') baseHours = 6.0;
+      else if (dough === 'rye') baseHours = 2.0;
+
+      // Temp factor: for every 4°F change, speed shifts ~25%
+      const tempDelta = 78 - prooferTemp;
+      const tempFactor = Math.pow(1.25, tempDelta / 4);
+
+      // Rise factor: 50% is baseline 1.0
+      const riseFactor = riseTarget / 50;
+
+      const totalHours = baseHours * tempFactor * riseFactor;
+      const displayHours = Math.floor(totalHours);
+      const displayMins = Math.round((totalHours - displayHours) * 60);
+
+      document.getElementById('res-bulk-time').textContent = displayHours + 'h ' + displayMins + 'm';
+      
+      const lowRange = (totalHours * 0.9).toFixed(1);
+      const highRange = (totalHours * 1.1).toFixed(1);
+      document.getElementById('res-bulk-range').textContent = lowRange + 'h – ' + highRange + 'h range';
+
+      // Humidity calculation
+      let rh = '80% RH';
+      let rhSub = 'Water tray required';
+      if (dough === 'brioche') {
+        rh = '70%–75% RH';
+        rhSub = 'Gentle moisture; no steam';
+      } else if (dough === 'pizza') {
+        rh = 'Airtight Box';
+        rhSub = 'Sealed dough tray preferred';
+      } else if (prooferTemp >= 82) {
+        rh = '85% RH';
+        rhSub = 'High evaporative loss zone';
+      }
+      document.getElementById('res-humidity').textContent = rh;
+      document.getElementById('res-humidity-sub').textContent = rhSub;
+
+      // Critique & Hardware Match
+      let critiqueHtml = '';
+      let accessoryTitle = 'Brød & Taylor Folding Proofer (FP-105)';
+      let accessoryDesc = 'Radiant base plate with included water tray to maintain 80% RH and lock in 78°F bulk fermentation.';
+      let accessoryUrl = 'https://www.amazon.com/dp/B0BF34DHWK?tag=prooferguide-20';
+
+      if (dough === 'sourdough') {
+        critiqueHtml = '<p><strong>Sourdough Fermentation:</strong> Holding a steady <strong>' + prooferTemp + '°F</strong> keeps wild yeast and LAB balanced. Monitor dough volume rise closely rather than clock time; proceed to shaping once dough shows domed edges and gas aeration.</p>';
+      } else if (dough === 'brioche') {
+        accessoryTitle = 'Brød & Taylor Folding Proofer (FP-105)';
+        accessoryDesc = 'Accurate digital temperature control keeps butter solids below the critical 85°F melting threshold.';
+        if (prooferTemp > 80) {
+          critiqueHtml = '<p class="text-amber-400 font-semibold">⚠️ Warning: Temperatures above 80°F risk melting butter in enriched brioche, causing grease pooling. Maintain 74°F–78°F maximum.</p>';
+        } else {
+          critiqueHtml = '<p><strong>Enriched Dough Protocol:</strong> Keeping chamber temperature at <strong>' + prooferTemp + '°F</strong> preserves structural butter emulsification while allowing steady yeast expansion.</p>';
+        }
+      } else if (dough === 'pizza') {
+        accessoryTitle = 'DoughMate Artisan Pizza Dough Tray Kit';
+        accessoryDesc = 'Airtight food-grade stacking box protects 6–12 pizza dough balls from crust skinning during long ferments.';
+        accessoryUrl = 'https://www.amazon.com/dp/B00449IEM4?tag=prooferguide-20';
+        critiqueHtml = '<p><strong>Pizza Dough Management:</strong> Use stackable airtight proofing trays rather than warm chambers if targeting 24–72h cold fermentation in a refrigerator.</p>';
+      } else if (dough === 'rye') {
+        critiqueHtml = '<p><strong>Rye Acidification:</strong> Rye flour requires warmer proofing (82°F–86°F) to rapidly generate acidity and suppress hyperactive amylase enzymes, preventing a gummy "starch attack".</p>';
+      } else {
+        critiqueHtml = '<p><strong>Commercial Yeast Proofing:</strong> Fast, predictable fermentation. Set chamber to 75°F–80°F with water tray for rapid rise with no crust skinning.</p>';
+      }
+
+      document.getElementById('res-critique').innerHTML = critiqueHtml;
+      document.getElementById('accessory-title').textContent = accessoryTitle;
+      document.getElementById('accessory-desc').textContent = accessoryDesc;
+      document.getElementById('accessory-btn').href = accessoryUrl;
+    }
+
     // Initial render
-    document.addEventListener('DOMContentLoaded', renderViews);
+    document.addEventListener('DOMContentLoaded', () => {
+      renderViews();
+      runCalculator();
+    });
   </script>
 </body>
 </html>
