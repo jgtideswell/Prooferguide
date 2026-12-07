@@ -114,7 +114,7 @@ function buildHomePage() {
   const head = renderHead({
     title: 'ProoferGuide | Dough Proofer & Fermentation Box Spec Index',
     description:
-      'Compare dough proofing boxes, starter warmers, and fermentation chambers side-by-side. Verifiable internal usable dimensions, temperature controls, DDT calculator, and 30 setup guides.',
+      `Compare dough proofing boxes, starter warmers, and fermentation chambers side-by-side. Verifiable internal usable dimensions, temperature controls, DDT calculator, and ${guides.length} setup and tool-comparison guides.`,
     canonicalPath: '/',
     ogType: 'website',
     jsonLdBlocks: [webAppSchema, faqSchema]
@@ -141,7 +141,7 @@ ${renderHeader('home')}
         <span class="flex items-center gap-1.5">&check; Usable Internal Dimensions</span>
         <span class="flex items-center gap-1.5">&check; Imperial &amp; Metric DDT Calculator</span>
         <a href="/guides/" class="flex items-center gap-1 text-brand-600 font-bold hover:text-brand-700 hover:underline">
-          <span>Browse All 30 Proofing Guides &rarr;</span>
+          <span>Browse All ${guides.length} Proofing &amp; Comparison Guides &rarr;</span>
         </a>
       </div>
 
@@ -539,11 +539,11 @@ ${renderHeader('home')}
           <span class="text-xs uppercase font-bold tracking-wider text-brand-400">Proofing Apparatus Knowledge Base</span>
           <h2 class="text-xl font-serif font-bold text-white tracking-tight">Looking for specific equipment walkthroughs &amp; thermal protocols?</h2>
           <p class="text-xs sm:text-sm text-stone-300 max-w-xl">
-            Explore our complete directory of 30 specialized guides covering Brød &amp; Taylor folding proofer calibration, Sourdough Home schedules, DIY seedling mat builds, and commercial retarder-proofers.
+            Explore our complete directory of ${guides.length} specialized setup manuals and head-to-head tool comparisons covering Brød &amp; Taylor proofers, Sourdough Home schedules, DIY builds, trays, bannetons, and probes.
           </p>
         </div>
         <a href="/guides/" class="whitespace-nowrap px-5 py-3 rounded-xl bg-brand-accent hover:bg-brand-accentHover text-white font-bold text-xs tracking-tight transition-all shadow-md">
-          Explore All 30 Guides &rarr;
+          Explore All ${guides.length} Guides &rarr;
         </a>
       </div>
     </div>
@@ -588,12 +588,13 @@ ${renderFooter()}
 // 2. Build guides/index.html
 // ---------------------------------------------------------------------------
 function buildGuidesIndex() {
+  const comparisonCount = guides.filter((g) => g.isComparison).length;
   const collectionSchema = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'Artisan Bread Proofing Guides & Technical Apparatus Manuals (30 Guides)',
+    name: `Artisan Bread Proofing Guides & Tool Comparisons (${guides.length} Guides)`,
     description:
-      'Explore 30 expert guides on bread proofing boxes, fermentation chambers, banneton maintenance, sourdough starter temperature control, and DDT calculation.',
+      `Explore ${guides.length} expert guides and head-to-head tool comparisons on bread proofing boxes, fermentation chambers, starter warmers, pizza trays, bannetons, and DDT calculation.`,
     url: `${SITE_ORIGIN}/guides/`,
     mainEntity: {
       '@type': 'ItemList',
@@ -607,12 +608,12 @@ function buildGuidesIndex() {
   };
 
   const head = renderHead({
-    title: 'Artisan Bread Proofing Guides & Technical Apparatus Manuals (30 Guides) | ProoferGuide',
+    title: `Artisan Bread Proofing Guides & Tool Comparisons (${guides.length} Guides) | ProoferGuide`,
     description:
-      'Explore 30 expert guides on bread proofing boxes, fermentation chambers, banneton maintenance, sourdough starter temperature control, and DDT calculation.',
+      `Explore ${guides.length} expert guides and head-to-head tool comparisons on bread proofing boxes, fermentation chambers, starter warmers, pizza trays, bannetons, and DDT calculation.`,
     canonicalPath: '/guides/',
     ogType: 'website',
-    ogTitle: 'Artisan Bread Proofing Guides & Technical Apparatus Manuals (30 Guides)',
+    ogTitle: `Artisan Bread Proofing Guides & Tool Comparisons (${guides.length} Guides)`,
     jsonLdBlocks: [collectionSchema]
   });
 
@@ -623,6 +624,7 @@ function buildGuidesIndex() {
 
   const filterButtonsHtml = [
     `<button type="button" data-category="All" aria-pressed="true" class="category-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors bg-brand-900 text-white border-brand-900">All (${guides.length})</button>`,
+    `<button type="button" data-category="Tool Comparisons" aria-pressed="false" class="category-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors bg-amber-50 text-amber-900 border-amber-300 hover:bg-amber-100">Tool Comparisons (${comparisonCount})</button>`,
     ...CATEGORIES.map(
       (c) =>
         `<button type="button" data-category="${escapeHtml(c)}" aria-pressed="false" class="category-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors bg-white text-stone-700 border-stone-300 hover:bg-stone-100">${escapeHtml(c)} (${catCounts[c] || 0})</button>`
@@ -631,13 +633,16 @@ function buildGuidesIndex() {
 
   const cardsHtml = guides
     .map(
-      (g) => `        <article class="guide-card bg-white rounded-xl border border-stone-200 shadow-sm hover:shadow-md hover:border-brand-300 transition-all flex flex-col justify-between overflow-hidden group" data-category="${escapeHtml(g.category)}" data-search="${escapeHtml((g.title + ' ' + g.subtitle + ' ' + g.description + ' ' + g.category).toLowerCase())}">
+      (g) => `        <article class="guide-card bg-white rounded-xl border border-stone-200 shadow-sm hover:shadow-md hover:border-brand-300 transition-all flex flex-col justify-between overflow-hidden group" data-category="${escapeHtml(g.category)}" data-comparison="${g.isComparison ? 'true' : 'false'}" data-search="${escapeHtml((g.title + ' ' + g.subtitle + ' ' + g.description + ' ' + g.category + (g.isComparison ? ' comparison vs head-to-head' : '')).toLowerCase())}">
           <div class="p-6">
             <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded text-[11px] font-semibold ${badgeClassFor(g.category)}">
-                ${escapeHtml(g.category)}
-              </span>
-              <span class="text-xs text-stone-600 font-medium flex items-center gap-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded text-[11px] font-semibold ${badgeClassFor(g.category)}">
+                  ${escapeHtml(g.category)}
+                </span>
+                ${g.isComparison ? '<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-stone-900 text-white">VS</span>' : ''}
+              </div>
+              <span class="text-xs text-stone-600 font-medium flex items-center gap-1 shrink-0">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 ${g.readMinutes} min read
               </span>
@@ -654,7 +659,7 @@ function buildGuidesIndex() {
           </div>
 
           <div class="px-6 py-3.5 bg-brand-50/70 border-t border-stone-100 flex items-center justify-between">
-            <span class="text-xs font-medium text-stone-600">Guide #${g.number}${g.diagram ? ' &bull; Visual Diagram' : ''}</span>
+            <span class="text-xs font-medium text-stone-600">Guide #${g.number}${g.diagram ? ' &bull; Visual Diagram' : g.isComparison ? ' &bull; Tool Comparison' : ''}</span>
             <a href="/guides/${g.slug}" class="inline-flex items-center gap-1 text-xs font-bold text-brand-600 group-hover:text-brand-700 transition-colors">
               <span>Read Guide</span>
               <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
@@ -672,7 +677,7 @@ ${renderHeader('guides')}
   <section class="bg-brand-100/70 border-b border-stone-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center">
       <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white text-brand-800 border border-brand-200 mb-4 shadow-sm">
-        <span>30 Technical Manuals &bull; 6 Focused Categories</span>
+        <span>${guides.length} Technical Manuals &bull; ${comparisonCount} Tool Comparisons</span>
       </div>
       <h1 class="text-3xl sm:text-5xl font-serif font-bold text-brand-900 tracking-tight leading-tight mb-4">
         Proofing Apparatus Guides &amp; Fermentation Science
@@ -731,7 +736,7 @@ ${cardsHtml}
       <p class="text-base font-bold text-brand-900">No guides matched your search.</p>
       <p class="text-sm text-stone-600 mt-1">Try another keyword or clear your category filter.</p>
       <button type="button" id="guides-reset-btn" class="mt-4 px-4 py-2 rounded-lg bg-brand-900 text-white text-xs font-bold hover:bg-brand-800 transition-colors">
-        Show All 30 Guides
+        Show All ${guides.length} Guides
       </button>
     </div>
 
@@ -767,8 +772,11 @@ ${renderFooter()}
         let visible = 0;
         cards.forEach((card) => {
           const cat = card.getAttribute('data-category');
+          const isComp = card.getAttribute('data-comparison') === 'true';
           const hay = card.getAttribute('data-search') || '';
-          const catMatch = activeCategory === 'All' || cat === activeCategory;
+          const catMatch =
+            activeCategory === 'All' ||
+            (activeCategory === 'Tool Comparisons' ? isComp : cat === activeCategory);
           const textMatch = !q || hay.includes(q);
           const show = catMatch && textMatch;
           card.style.display = show ? 'flex' : 'none';
@@ -1082,7 +1090,7 @@ ${faqsHtml}
     <section class="mb-12" aria-labelledby="related-heading">
       <div class="flex items-center justify-between mb-4">
         <h2 id="related-heading" class="text-lg font-bold font-serif text-brand-900">Related Proofing Guides</h2>
-        <a href="/guides/" class="text-xs font-bold text-brand-600 hover:text-brand-700">View All 30 Guides &rarr;</a>
+        <a href="/guides/" class="text-xs font-bold text-brand-600 hover:text-brand-700">View All ${guides.length} Guides &rarr;</a>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
 ${relatedHtml}
@@ -1172,7 +1180,7 @@ ${renderFooter()}
 
   const notFoundHtml = `${renderHead({
     title: 'Page Not Found (404) | ProoferGuide',
-    description: 'The requested ProoferGuide page could not be found. Browse our equipment comparison matrix, DDT calculator, or 30 proofing guides.',
+    description: `The requested ProoferGuide page could not be found. Browse our equipment comparison matrix, DDT calculator, or ${guides.length} proofing guides.`,
     canonicalPath: '/404.html',
     noindex: true
   })}
@@ -1193,7 +1201,7 @@ ${renderHeader('')}
           Open DDT Calculator
         </a>
         <a href="/guides/" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-stone-300 bg-white hover:bg-stone-50 text-brand-900 text-sm font-bold transition-colors">
-          Browse 30 Guides
+          Browse ${guides.length} Guides
         </a>
       </div>
     </div>
@@ -1219,7 +1227,7 @@ Sitemap: ${SITE_ORIGIN}/sitemap.xml
 `;
   fs.writeFileSync(path.join(ROOT, 'robots.txt'), robotsTxt, 'utf8');
 
-  const lastmod = '2026-12-03';
+  const lastmod = '2026-12-07';
   const urls = [
     { loc: `${SITE_ORIGIN}/`, changefreq: 'weekly', priority: '1.0' },
     { loc: `${SITE_ORIGIN}/guides/`, changefreq: 'weekly', priority: '0.9' },
