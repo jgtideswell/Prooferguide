@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 340" role="img" aria-labelledby="poke-title poke-desc">
+  <title id="poke-title">Under-Proofed vs. Optimal vs. Over-Proofed Dough Visual Diagnostic</title>
+  <desc id="poke-desc">Side-by-side illustration comparing poke test indentation behavior and baked loaf oven spring for under-proofed, optimal, and over-proofed bread dough.</desc>
+  <rect width="840" height="340" rx="16" fill="#FAF8F5" stroke="#E7E5E4" stroke-width="2"/>
+  <text x="420" y="34" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#231B17">Visual Diagnostic: Poke Test &amp; Oven Spring Outcomes</text>
+
+  <!-- Card 1: Under-Proofed -->
+  <g transform="translate(24,54)">
+    <rect width="250" height="262" rx="12" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.5"/>
+    <rect width="250" height="34" rx="12" fill="#FEF3C7"/>
+    <text x="125" y="22" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#92400E">1. UNDER-PROOFED</text>
+    <!-- Dough Dome -->
+    <path d="M45 142 C45 86, 205 86, 205 142 Z" fill="#F5E6D3" stroke="#B45309" stroke-width="2"/>
+    <!-- Quick bounce arrow -->
+    <path d="M125 96 L125 66" stroke="#D97706" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M117 75 L125 65 L133 75" fill="none" stroke="#D97706" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="125" y="164" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#231B17">Springs back in &lt; 1 sec</text>
+    <text x="125" y="184" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#57534E">Tight, dense dome; resists</text>
+    <text x="125" y="199" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#57534E">finger pressure like rubber.</text>
+    <line x1="20" y1="216" x2="230" y2="216" stroke="#E7E5E4"/>
+    <text x="125" y="236" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#92400E">Bake result: Fool's crumb</text>
+    <text x="125" y="250" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#78716C">(gummy base + side blowouts)</text>
+  </g>
+
+  <!-- Card 2: Optimal Proof -->
+  <g transform="translate(295,54)">
+    <rect width="250" height="262" rx="12" fill="#FFFFFF" stroke="#34D399" stroke-width="2"/>
+    <rect width="250" height="34" rx="12" fill="#D1FAE5"/>
+    <text x="125" y="22" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#065F46">2. OPTIMAL PROOF</text>
+    <!-- Dough Dome with gentle dimple -->
+    <path d="M35 142 C35 76, 98 76, 112 90 C120 98, 130 98, 138 90 C152 76, 215 76, 215 142 Z" fill="#F3DEC4" stroke="#059669" stroke-width="2"/>
+    <circle cx="125" cy="95" r="4" fill="#059669"/>
+    <text x="125" y="164" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#231B17">Slow 3–5 sec half-rebound</text>
+    <text x="125" y="184" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#57534E">Airy, jiggly dome; leaves</text>
+    <text x="125" y="199" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#57534E">a soft, shallow dimple.</text>
+    <line x1="20" y1="216" x2="230" y2="216" stroke="#E7E5E4"/>
+    <text x="125" y="236" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#065F46">Bake result: Tall oven spring</text>
+    <text x="125" y="250" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#78716C">(open honeycomb + crisp ear)</text>
+  </g>
+
+  <!-- Card 3: Over-Proofed -->
+  <g transform="translate(566,54)">
+    <rect width="250" height="262" rx="12" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.5"/>
+    <rect width="250" height="34" rx="12" fill="#FEE2E2"/>
+    <text x="125" y="22" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#991B1B">3. OVER-PROOFED</text>
+    <!-- Flat collapsed dough -->
+    <path d="M25 142 C25 108, 92 108, 108 124 C118 134, 132 134, 142 124 C158 108, 225 108, 225 142 Z" fill="#EFE0CE" stroke="#DC2626" stroke-width="2"/>
+    <path d="M125 90 L125 118" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M117 110 L125 120 L133 110" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="125" y="164" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#231B17">Zero rebound / deflates</text>
+    <text x="125" y="184" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#57534E">Permanent deep dent; dough</text>
+    <text x="125" y="199" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#57534E">spreads flat and feels slack.</text>
+    <line x1="20" y1="216" x2="230" y2="216" stroke="#E7E5E4"/>
+    <text x="125" y="236" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#991B1B">Bake result: Flat disc</text>
+    <text x="125" y="250" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#78716C">(collapsed gluten + pale crust)</text>
+  </g>
+</svg>

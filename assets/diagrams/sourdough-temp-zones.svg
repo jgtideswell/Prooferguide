@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 310" role="img" aria-labelledby="temp-title temp-desc">
+  <title id="temp-title">Sourdough Fermentation Temperature Zones</title>
+  <desc id="temp-desc">Temperature scale from 38°F to 110°F showing cold retard, slow acetic flavor, balanced yeast peak, high lactic acid zone, and thermal yeast danger zone.</desc>
+  <rect width="840" height="310" rx="16" fill="#FAF8F5" stroke="#E7E5E4" stroke-width="2"/>
+  <text x="420" y="34" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#231B17">Sourdough Fermentation &amp; Proofing Temperature Zones (°F / °C)</text>
+
+  <!-- Zones bar -->
+  <g transform="translate(30,66)">
+    <!-- Cold Retard -->
+    <rect x="0" y="0" width="145" height="62" rx="8" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1.5"/>
+    <text x="72" y="26" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#1E40AF">38°–42°F</text>
+    <text x="72" y="45" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#1E3A8A">3°–6°C • Cold Retard</text>
+
+    <!-- Cool / Acetic -->
+    <rect x="155" y="0" width="145" height="62" rx="8" fill="#E0E7FF" stroke="#818CF8" stroke-width="1.5"/>
+    <text x="227" y="26" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#3730A3">65°–72°F</text>
+    <text x="227" y="45" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#312E81">18°–22°C • Slow / Tangy</text>
+
+    <!-- Gold Standard -->
+    <rect x="310" y="0" width="160" height="62" rx="8" fill="#D1FAE5" stroke="#10B981" stroke-width="2"/>
+    <text x="390" y="26" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#065F46">75°–78°F ★</text>
+    <text x="390" y="45" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#064E3B">24°–26°C • Yeast Peak</text>
+
+    <!-- Warm / Lactic -->
+    <rect x="480" y="0" width="145" height="62" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+    <text x="552" y="26" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#92400E">80°–88°F</text>
+    <text x="552" y="45" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#78350F">27°–31°C • Fast / Lactic</text>
+
+    <!-- Danger Zone -->
+    <rect x="635" y="0" width="145" height="62" rx="8" fill="#FEE2E2" stroke="#EF4444" stroke-width="1.5"/>
+    <text x="707" y="26" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#991B1B">100°F+</text>
+    <text x="707" y="45" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#7F1D1D">38°C+ • Thermal Stress</text>
+  </g>
+
+  <!-- Explanatory Notes -->
+  <g transform="translate(30,152)" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#44403C">
+    <rect width="780" height="130" rx="10" fill="#FFFFFF" stroke="#E7E5E4"/>
+    <text x="20" y="28" font-weight="700" fill="#231B17">How Chamber Temperature Shifts Fermentation Chemistry:</text>
+    <text x="20" y="52">• <tspan font-weight="700" fill="#065F46">75°–78°F (24°–26°C):</tspan> Balanced yeast CO₂ lift and mild lactic flavor — ideal baseline for country sourdough &amp; batards.</text>
+    <text x="20" y="76">• <tspan font-weight="700" fill="#92400E">80°–88°F (27°–31°C):</tspan> Accelerates lactic acid bacteria (LAB); best for high-rye doughs to block starch-attack enzymes.</text>
+    <text x="20" y="100">• <tspan font-weight="700" fill="#991B1B">Above 100°F (38°C):</tspan> Weakens gluten elasticity, liquefies dough, and risks killing wild yeast (common with oven lights).</text>
+  </g>
+</svg>
