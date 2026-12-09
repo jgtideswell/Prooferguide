@@ -53,6 +53,7 @@
       chambers: products.filter((p) => p.group === 'chambers').length,
       starter: products.filter((p) => p.group === 'starter').length,
       passive: products.filter((p) => p.group === 'passive').length,
+      essentials: products.filter((p) => p.group === 'essentials').length,
       cooling: products.filter((p) => p.canCool === true).length
     };
     Object.entries(counts).forEach(([key, val]) => {
@@ -338,9 +339,9 @@
 
     // Critique & Hardware Recommendation
     let critiqueHtml = '';
-    let accessoryTitle = 'Brød & Taylor Folding Proofer (FP-105)';
+    let accessoryTitle = 'Brød & Taylor Folding Proofer & Slow Cooker (FP-105)';
     let accessoryDesc = `Radiant base plate with included water tray to maintain ${rh} and hold ${fmtTemp(prooferTempF)} steadily.`;
-    let accessoryUrl = 'https://www.amazon.com/dp/B0BF34DHWK?tag=prooferguide-20';
+    let accessoryUrl = 'https://link.amazon/B08eMvBZJ';
 
     if (dough === 'sourdough') {
       if (prooferTempF <= 70 && warnings.length === 0) {
@@ -361,9 +362,9 @@
         critiqueHtml = `<p><strong>Enriched Dough Protocol:</strong> Holding <strong>${fmtTemp(prooferTempF)}</strong> protects butter emulsification while supporting steady yeast lift across rich, high-sugar formulas.</p>`;
       }
     } else if (dough === 'pizza') {
-      accessoryTitle = 'DoughMate Artisan Pizza Dough Tray Kit';
+      accessoryTitle = 'DoughMate Artisan Dough Tray Kit';
       accessoryDesc = 'Airtight food-grade stacking box protects 6–12 pizza dough balls from crust skinning during ambient or 72h cold ferments.';
-      accessoryUrl = 'https://www.amazon.com/dp/B00449IEM4?tag=prooferguide-20';
+      accessoryUrl = 'https://link.amazon/B0b5VbSDT';
       if (warnings.length === 0) {
         badgeText = 'Long Ferment Schedule';
         badgeClass = 'px-2.5 py-0.5 rounded text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';

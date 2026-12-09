@@ -159,13 +159,16 @@ ${renderHeader('home')}
               All Items (<span id="count-all">${products.length}</span>)
             </button>
             <button type="button" data-filter="chambers" aria-pressed="false" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border transition bg-white text-stone-700 border-stone-300 hover:bg-stone-50">
-              Active Chambers (<span id="count-chambers">0</span>)
+              Active Chambers &amp; Mats (<span id="count-chambers">0</span>)
             </button>
             <button type="button" data-filter="starter" aria-pressed="false" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border transition bg-white text-stone-700 border-stone-300 hover:bg-stone-50">
-              Starter Warmers (<span id="count-starter">0</span>)
+              Starter Warmers &amp; Jars (<span id="count-starter">0</span>)
             </button>
             <button type="button" data-filter="passive" aria-pressed="false" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border transition bg-white text-stone-700 border-stone-300 hover:bg-stone-50">
-              Passive Trays (<span id="count-passive">0</span>)
+              Trays, Tubs &amp; Bannetons (<span id="count-passive">0</span>)
+            </button>
+            <button type="button" data-filter="essentials" aria-pressed="false" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border transition bg-amber-50 text-amber-900 border-amber-300 hover:bg-amber-100">
+              Baking Essentials (<span id="count-essentials">0</span>)
             </button>
             <button type="button" data-filter="cooling" aria-pressed="false" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border transition bg-white text-stone-700 border-stone-300 hover:bg-stone-50">
               Active Cooling (<span id="count-cooling">0</span>)
@@ -395,7 +398,7 @@ ${renderHeader('home')}
                 <p id="accessory-title" class="text-sm font-bold text-white">Brød &amp; Taylor Folding Proofer (FP-105)</p>
                 <p id="accessory-desc" class="text-xs text-stone-300">Radiant base plate with included water tray to maintain 80% RH and lock in 78°F bulk fermentation.</p>
               </div>
-              <a id="accessory-btn" href="https://www.amazon.com/dp/B0BF34DHWK?tag=prooferguide-20" target="_blank" rel="sponsored nofollow noopener" class="whitespace-nowrap px-4 py-2.5 rounded-lg bg-brand-accent hover:bg-brand-accentHover text-white font-bold text-xs tracking-tight text-center transition-all shadow-md">
+              <a id="accessory-btn" href="https://link.amazon/B08eMvBZJ" target="_blank" rel="sponsored nofollow noopener" class="whitespace-nowrap px-4 py-2.5 rounded-lg bg-brand-accent hover:bg-brand-accentHover text-white font-bold text-xs tracking-tight text-center transition-all shadow-md">
                 View Proofer on Amazon &rarr;
               </a>
             </div>
@@ -487,16 +490,23 @@ ${renderHeader('home')}
             </div>
 
             <div class="border-l-2 border-brand-accent pl-4">
-              <h4 class="font-bold text-sm text-brand-900">3. Collapsible Fabric Proofing Boxes &amp; Controlled Heat Mats (e.g., GIYUDOT 36L, VIVOSUN, AC Infinity)</h4>
+              <h4 class="font-bold text-sm text-brand-900">3. Starter Warmers, Jars &amp; Controlled Heat Mats (e.g., SourKeeper 2-in-1, Cozy Bread, VIVOSUN, KneadAce, Weck 742)</h4>
               <p class="text-xs sm:text-sm text-stone-700 mt-1 leading-relaxed">
-                Budget-conscious options pairing insulated fabric chambers or waterproof far-infrared seedling mats with digital thermostats to warm dough steadily in cold kitchens without spending $200+.
+                Compact starter warming pads, 2-in-1 enclosures, waterproof seedling mats, and wide-mouth glass starter jars that keep wild yeast vigorous through cold winter nights without occupying full counter space.
               </p>
             </div>
 
             <div class="border-l-2 border-brand-accent pl-4">
-              <h4 class="font-bold text-sm text-brand-900">4. Airtight Dough Trays &amp; Bulk Tubs (e.g., DoughMate, Ooni, Chef Pomodoro, Cambro, Brød &amp; Taylor 6L)</h4>
+              <h4 class="font-bold text-sm text-brand-900">4. Airtight Trays, Bulk Tubs &amp; Bannetons (e.g., DoughMate, Chef Pomodoro, Cambro 6Qt, Superbaking, Saint Germain, DOYOLLA)</h4>
               <p class="text-xs sm:text-sm text-stone-700 mt-1 leading-relaxed">
-                Essential for Neapolitan pizza dough, focaccia, and multi-loaf artisan baking—trapping dough moisture mechanically during ambient proofing or 24-to-72 hour cold fridge ferments.
+                Essential for Neapolitan pizza dough, calibrated sourdough bulk rises, and crisp shaped loaf crusts—trapping moisture during cold fridge ferments and supporting high-hydration boules.
+              </p>
+            </div>
+
+            <div class="border-l-2 border-brand-accent pl-4">
+              <h4 class="font-bold text-sm text-brand-900">5. Sourdough Baking Essentials (e.g., Lodge Dutch Ovens, OXO &amp; Escali Scales, Lavatools Javelin PRO, Wire Monkey UFO Lame, Silicone Sling)</h4>
+              <p class="text-xs sm:text-sm text-stone-700 mt-1 leading-relaxed">
+                Precision 1-gram scales, instant-read DDT thermometers, ergonomic scoring lames, Danish dough whisks, bench scrapers, and steam-trapping cast iron Dutch ovens turn well-proofed dough into bakery-grade loaves.
               </p>
             </div>
           </div>
