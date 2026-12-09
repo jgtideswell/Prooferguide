@@ -9,6 +9,7 @@ const {
   renderHeader,
   renderFooter
 } = require('./templates');
+const { buildToolPages } = require('./tool_pages');
 
 const ROOT = path.resolve(__dirname, '..');
 const GUIDES_DIR = path.join(ROOT, 'guides');
@@ -124,13 +125,35 @@ function buildHomePage() {
     }))
   };
 
+  const organizationSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'ProoferGuide',
+    url: `${SITE_ORIGIN}/`,
+    logo: {
+      '@type': 'ImageObject',
+      url: LOGO_PNG
+    },
+    email: 'mailto:hello@prooferguide.com',
+    description:
+      'Independent dough proofer spec index, sourdough fermentation science, and interactive baker’s calculators.'
+  };
+
+  const websiteSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'ProoferGuide',
+    alternateName: 'ProoferGuide.com',
+    url: `${SITE_ORIGIN}/`
+  };
+
   const head = renderHead({
     title: 'ProoferGuide | Dough Proofer & Sourdough Equipment Spec Index',
     description:
       `Compare ${products.length} curated dough proofers, starter warmers, pizza boxes, bannetons, and sourdough baking essentials side-by-side. Interactive DDT calculator, reverse bake-schedule planner, hydration calculator, and technical guides.`,
     canonicalPath: '/',
     ogType: 'website',
-    jsonLdBlocks: [webAppSchema, faqSchema, itemListSchema]
+    jsonLdBlocks: [organizationSchema, websiteSchema, webAppSchema, faqSchema, itemListSchema]
   });
 
   const html = `${head}
@@ -732,6 +755,60 @@ ${renderHeader('home')}
           </div>
         </section>
 
+        <!-- Standalone Tools & Printable Reference Strip -->
+        <section class="space-y-4">
+          <h3 class="text-xl font-serif font-bold text-brand-900">
+            Free Dedicated Baker's Calculators &amp; Printable Fridge Charts
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <a href="/bake-schedule.html" class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm hover:border-brand-300 hover:shadow-md transition-all block">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-600">Standalone Tool</span>
+              <h4 class="font-bold text-sm text-brand-900 mt-1">Reverse Bake-Schedule Planner &rarr;</h4>
+              <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">Work backwards from your target oven time to calculate exact levain feed, bulk rise, coil fold, and cold retard timestamps.</p>
+            </a>
+            <a href="/hydration-calculator.html" class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm hover:border-brand-300 hover:shadow-md transition-all block">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-600">Standalone Tool</span>
+              <h4 class="font-bold text-sm text-brand-900 mt-1">Sourdough Hydration Calculator &rarr;</h4>
+              <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">Compute true total hydration including starter water and flour, baker's percentages, and scaled total dough weight.</p>
+            </a>
+            <a href="/fridge-charts.html" class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm hover:border-brand-300 hover:shadow-md transition-all block">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-600">Printable Reference</span>
+              <h4 class="font-bold text-sm text-brand-900 mt-1">Printable Fridge Charts &rarr;</h4>
+              <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">One-click print pack featuring our Sourdough Temperature Zone Chart, Poke Test Diagnostic, and Banneton Sizing Chart.</p>
+            </a>
+          </div>
+        </section>
+
+        <!-- Real-World Kitchen Workflow Gallery -->
+        <section class="space-y-4">
+          <h3 class="text-xl font-serif font-bold text-brand-900">
+            In the Kitchen: Core Proofing &amp; Bake Checkpoints
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <figure class="bg-white rounded-xl border border-stone-200 overflow-hidden shadow-sm">
+              <img src="/assets/photos/dough-temp-probe.jpg" alt="Probing internal sourdough dough temperature at 76.2°F inside a clear graduated polycarbonate bulk fermentation container" width="1280" height="720" loading="lazy" class="w-full aspect-video object-cover">
+              <figcaption class="p-3.5 text-xs text-stone-600 leading-relaxed">
+                <strong class="text-brand-900 block mb-0.5">1. Verify Core Dough Temp</strong>
+                Measure internal dough temperature right after mixing to dial in your <a href="/guides/desired-dough-temperature-ddt-calculator-guide.html" class="text-brand-600 font-semibold underline hover:text-brand-700">DDT target</a>.
+              </figcaption>
+            </figure>
+            <figure class="bg-white rounded-xl border border-stone-200 overflow-hidden shadow-sm">
+              <img src="/assets/photos/rattan-banneton-proofing.jpg" alt="Rice-flour-dusted sourdough boule resting in a coiled natural rattan banneton proofing basket next to a walnut UFO bread lame" width="1280" height="720" loading="lazy" class="w-full aspect-video object-cover">
+              <figcaption class="p-3.5 text-xs text-stone-600 leading-relaxed">
+                <strong class="text-brand-900 block mb-0.5">2. Shaped Proof &amp; Cold Retard</strong>
+                Support high-hydration dough in a <a href="/guides/banneton-proofing-basket-sizing-care-guide.html" class="text-brand-600 font-semibold underline hover:text-brand-700">properly sized rattan banneton</a> dusted with rice flour.
+              </figcaption>
+            </figure>
+            <figure class="bg-white rounded-xl border border-stone-200 overflow-hidden shadow-sm">
+              <img src="/assets/photos/artisan-sourdough-crumb.jpg" alt="Freshly baked artisan sourdough boule sliced open on an oak board showing open honeycomb crumb and blistered ear" width="1280" height="720" loading="lazy" class="w-full aspect-video object-cover">
+              <figcaption class="p-3.5 text-xs text-stone-600 leading-relaxed">
+                <strong class="text-brand-900 block mb-0.5">3. Steam-Trapped Oven Spring</strong>
+                Bake in a preheated <a href="/guides/lodge-5-quart-double-dutch-oven-vs-6-quart-enameled-sourdough.html" class="text-brand-600 font-semibold underline hover:text-brand-700">cast-iron Dutch oven</a> for maximum ear lift and open crumb.
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
         <section class="space-y-6 pt-4">
           <h3 class="text-xl font-serif font-bold text-brand-900">
             Frequently Asked Questions About Dough Proofing
@@ -1060,12 +1137,41 @@ function buildGuidePage(g) {
   const canonicalPath = `/guides/${g.slug}`;
   const fullUrl = `${SITE_ORIGIN}${canonicalPath}`;
 
+  const GUIDE_PHOTO_MAP = {
+    'desired-dough-temperature-ddt-calculator-guide.html': {
+      src: '/assets/photos/dough-temp-probe.jpg',
+      alt: 'Instant-read thermometer probing internal sourdough dough temperature inside a clear graduated polycarbonate bulk fermentation container',
+      caption: 'Checking core dough temperature inside a graduated Cambro tub to verify Desired Dough Temperature (DDT) accuracy.'
+    },
+    'banneton-proofing-basket-sizing-care-guide.html': {
+      src: '/assets/photos/rattan-banneton-proofing.jpg',
+      alt: 'Rice-flour-dusted sourdough boule resting in a coiled natural rattan banneton proofing basket next to a walnut UFO bread lame',
+      caption: 'Natural coiled rattan banneton dusted with rice flour supporting a shaped high-hydration boule before scoring.'
+    },
+    'superbaking-kit-vs-saint-germain-doyolla-bannetons.html': {
+      src: '/assets/photos/rattan-banneton-proofing.jpg',
+      alt: 'Natural rattan banneton proofing basket dusted with rice flour beside a wooden UFO bread lame',
+      caption: 'Rattan cane rings wick surface moisture during cold retarding for clean release and crisp scoring.'
+    },
+    'lodge-5-quart-double-dutch-oven-vs-6-quart-enameled-sourdough.html': {
+      src: '/assets/photos/artisan-sourdough-crumb.jpg',
+      alt: 'Freshly baked artisan sourdough boule sliced open showing open honeycomb crumb and blistered golden ear',
+      caption: 'Open honeycomb crumb and blistered crust achieved via high-steam cast-iron Dutch oven baking.'
+    },
+    'silicone-dutch-oven-bread-sling-vs-parchment-paper.html': {
+      src: '/assets/photos/artisan-sourdough-crumb.jpg',
+      alt: 'Freshly baked artisan sourdough boule with golden blistered crust sliced open on an oak board',
+      caption: 'Clean transfer into a preheated 475°F Dutch oven preserves delicate proofed gas structure for taller oven spring.'
+    }
+  };
+  const guidePhoto = GUIDE_PHOTO_MAP[g.slug] || null;
+
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: g.title,
     description: g.description,
-    image: g.diagram ? `${SITE_ORIGIN}${g.diagram.src}` : OG_IMAGE,
+    image: guidePhoto ? `${SITE_ORIGIN}${guidePhoto.src}` : (g.diagram ? `${SITE_ORIGIN}${g.diagram.src}` : OG_IMAGE),
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': fullUrl
@@ -1144,6 +1250,14 @@ function buildGuidePage(g) {
             </a>
           </li>`
   ].join('\n');
+
+  const photoHtml = guidePhoto
+    ? `      <!-- Editorial Kitchen Photograph -->
+      <figure class="my-8">
+        <img src="${guidePhoto.src}" alt="${escapeHtml(guidePhoto.alt)}" width="1280" height="720" loading="lazy" class="w-full rounded-xl border border-stone-200 shadow-sm aspect-video object-cover">
+        <figcaption class="mt-2 text-xs text-stone-600 text-center">${escapeHtml(guidePhoto.caption)}</figcaption>
+      </figure>\n`
+    : '';
 
   const diagramHtml = g.diagram
     ? `      <!-- Technical Visual Diagram -->
@@ -1286,7 +1400,7 @@ ${tocItemsHtml}
         </ul>
       </nav>
 
-${diagramHtml}      <!-- Sections Content -->
+${photoHtml}${diagramHtml}      <!-- Sections Content -->
       <div class="prose prose-stone max-w-none space-y-8">
 ${sectionsHtml}
       </div>
@@ -1472,8 +1586,23 @@ ${renderHeader('about')}
           <li><strong>Sanitization &amp; Longevity:</strong> Warm, humid chambers invite mold if poorly designed; we highlight wipe-clean rigid walls, dishwasher-safe tubs, and proper drying practices for rattan bannetons.</li>
         </ul>
 
-        <h2>Interactive Baker's Tools</h2>
-        <p>Our free homepage <a href="/#calculator">Baker's Tool Suite</a> combines a 4-factor sourdough &amp; 3-factor straight-dough Desired Dough Temperature (DDT) calculator, a Reverse Bake-Schedule Planner, and a Baker's Percentage &amp; Hydration Calculator synced between Imperial (°F) and Metric (°C).</p>
+        <h2>Interactive Baker's Tools &amp; Printable Charts</h2>
+        <p>Our free <a href="/#calculator">DDT &amp; Proofing Calculator</a>, dedicated <a href="/bake-schedule.html">Reverse Bake-Schedule Planner</a>, <a href="/hydration-calculator.html">Sourdough Hydration Calculator</a>, and <a href="/fridge-charts.html">Printable Fridge Charts</a> are built to give bakers instant, unit-synced (°F / °C) reference numbers on the bench.</p>
+
+        <div class="not-prose grid grid-cols-1 sm:grid-cols-3 gap-4 my-8">
+          <figure class="bg-brand-50 rounded-xl border border-stone-200 overflow-hidden">
+            <img src="/assets/photos/dough-temp-probe.jpg" alt="Measuring core sourdough temperature in a graduated bulk fermentation tub" width="1280" height="720" loading="lazy" class="w-full aspect-video object-cover">
+            <figcaption class="p-2.5 text-[11px] text-stone-600">Core dough temperature verification (DDT)</figcaption>
+          </figure>
+          <figure class="bg-brand-50 rounded-xl border border-stone-200 overflow-hidden">
+            <img src="/assets/photos/rattan-banneton-proofing.jpg" alt="Shaped sourdough boule in a coiled rattan banneton beside a walnut UFO bread lame" width="1280" height="720" loading="lazy" class="w-full aspect-video object-cover">
+            <figcaption class="p-2.5 text-[11px] text-stone-600">Banneton moisture wicking &amp; lame scoring</figcaption>
+          </figure>
+          <figure class="bg-brand-50 rounded-xl border border-stone-200 overflow-hidden">
+            <img src="/assets/photos/artisan-sourdough-crumb.jpg" alt="Freshly baked artisan sourdough boule sliced open showing open honeycomb crumb" width="1280" height="720" loading="lazy" class="w-full aspect-video object-cover">
+            <figcaption class="p-2.5 text-[11px] text-stone-600">Fermentation &amp; steam-baked crumb results</figcaption>
+          </figure>
+        </div>
 
         <h2>Reader Support &amp; Affiliate Transparency</h2>
         <p>ProoferGuide is independently funded through the Amazon Services LLC Associates Program. When you purchase a tool through our links, we may earn a small commission at zero extra cost to you. We curate a focused catalog of proven, actively stocked equipment rather than padding lists with unavailable private-label gadgets.</p>
@@ -1508,6 +1637,9 @@ Sitemap: ${SITE_ORIGIN}/sitemap.xml
   const lastmod = '2026-12-09';
   const urls = [
     { loc: `${SITE_ORIGIN}/`, changefreq: 'weekly', priority: '1.0' },
+    { loc: `${SITE_ORIGIN}/bake-schedule.html`, changefreq: 'monthly', priority: '0.9' },
+    { loc: `${SITE_ORIGIN}/hydration-calculator.html`, changefreq: 'monthly', priority: '0.9' },
+    { loc: `${SITE_ORIGIN}/fridge-charts.html`, changefreq: 'monthly', priority: '0.9' },
     { loc: `${SITE_ORIGIN}/guides/`, changefreq: 'weekly', priority: '0.9' },
     ...guides.map((g) => ({
       loc: `${SITE_ORIGIN}/guides/${g.slug}`,
@@ -1538,9 +1670,10 @@ ${urls
 
 // Run full build
 buildHomePage();
+buildToolPages();
 buildGuidesIndex();
 guides.forEach(buildGuidePage);
 buildLegalPages();
 buildSeoFiles();
 
-console.log(`Built index.html, guides/index.html, ${guides.length} guides, privacy-policy.html, terms.html, 404.html, robots.txt, and sitemap.xml.`);
+console.log(`Built index.html, bake-schedule.html, hydration-calculator.html, fridge-charts.html, guides/index.html, ${guides.length} guides, about.html, privacy-policy.html, terms.html, 404.html, robots.txt, and sitemap.xml.`);

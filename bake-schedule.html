@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sourdough Reverse Bake-Schedule Planner &amp; Timeline Calculator | ProoferGuide</title>
+  <meta name="description" content="Free sourdough reverse bake-schedule calculator. Enter your target oven time, proofer temperature, and overnight cold retard hours to generate a printable timestamped baking timeline.">
+  <link rel="canonical" href="https://prooferguide.com/bake-schedule.html">
+
+  <!-- Open Graph -->
+  <meta property="og:site_name" content="ProoferGuide">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://prooferguide.com/bake-schedule.html">
+  <meta property="og:title" content="Sourdough Reverse Bake-Schedule Planner &amp; Timeline Calculator | ProoferGuide">
+  <meta property="og:description" content="Free sourdough reverse bake-schedule calculator. Enter your target oven time, proofer temperature, and overnight cold retard hours to generate a printable timestamped baking timeline.">
+  <meta property="og:image" content="https://prooferguide.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ProoferGuide Dough Proofer and Fermentation Equipment Spec Index">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://prooferguide.com/bake-schedule.html">
+  <meta name="twitter:title" content="Sourdough Reverse Bake-Schedule Planner &amp; Timeline Calculator | ProoferGuide">
+  <meta name="twitter:description" content="Free sourdough reverse bake-schedule calculator. Enter your target oven time, proofer temperature, and overnight cold retard hours to generate a printable timestamped baking timeline.">
+  <meta name="twitter:image" content="https://prooferguide.com/assets/og-image.png">
+
+  <!-- Favicon & App Icons -->
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/logo.png">
+
+  <!-- Fonts & Compiled Stylesheet -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+
+  <!-- Google Analytics (Consent Mode v2 default: denied until accepted) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-QTET4TZ8GB', { anonymize_ip: true });
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QTET4TZ8GB"></script>
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Sourdough Reverse Bake-Schedule Planner",
+  "url": "https://prooferguide.com/bake-schedule.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "All",
+  "description": "Work backwards from your target oven time to compute exact timestamps for levain feeding, autolyse, mixing, coil folds, shaping, overnight cold retard, and Dutch oven baking.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to Plan a Sourdough Bake Schedule Backwards From Oven Time",
+  "description": "Step-by-step workflow to time levain peak, bulk fermentation, cold retard, and baking so fresh sourdough comes out right on time.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Choose Target Oven Load Time",
+      "text": "Pick the exact hour you want to load your scored loaf into a preheated 475°F Dutch oven."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Select Chamber or Kitchen Temp",
+      "text": "Set your proofer or room temperature (70°F–82°F) so bulk fermentation and levain peak hours adjust automatically."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Pick Overnight Cold Retard Duration",
+      "text": "Select 10 to 24 hours of 38°F refrigerator retarding for flavor development and crisp scoring."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Print or Copy Your Timeline",
+      "text": "Save or print the generated step-by-step timestamps directly for your kitchen fridge."
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How long before mixing should I feed my sourdough starter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At 78°F (25.5°C), a 1:2:2 levain peaks in roughly 4.5 to 5 hours. In a cooler 70°F kitchen, allow 7 to 8 hours for the starter to reach a domed 2.5x–3x peak."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long should sourdough cold retard in the refrigerator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "12 to 16 hours at 38°F–40°F is the classic sweet spot for blistered crusts, clean scoring, and balanced tang without risking over-fermentation."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-brand-50 text-brand-900 font-sans antialiased min-h-screen flex flex-col selection:bg-brand-accent selection:text-white">
+  <!-- Skip to Main Content -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-brand-900 focus:text-white focus:font-semibold focus:shadow-lg">
+    Skip to main content
+  </a>
+
+  <!-- Unified Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-2.5">
+          <a href="/" class="flex items-center gap-2.5 group">
+            <img src="/assets/favicon.svg" alt="" width="32" height="32" class="w-8 h-8 rounded-lg shadow-sm">
+            <span class="font-heading font-extrabold text-xl sm:text-2xl tracking-tight text-brand-900">
+              Proofer<span class="text-brand-accent">Guide</span>
+            </span>
+          </a>
+          <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider bg-brand-100 text-brand-800 px-2 py-0.5 rounded border border-brand-200">Spec Index</span>
+        </div>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium" aria-label="Primary">
+          <a href="/#matrix" class="text-stone-700 hover:text-brand-600 transition-colors">Comparison Matrix</a>
+          <a href="/#calculator" class="text-brand-600 font-semibold transition-colors inline-flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            DDT Calculator
+          </a>
+          <a href="/#buying-guide" class="text-stone-700 hover:text-brand-600 transition-colors">Buyer's Guide</a>
+          <a href="/guides/" class="text-brand-700 bg-brand-100 hover:bg-brand-200 px-3.5 py-1.5 rounded-lg font-bold transition-colors">
+            Guides &rarr;
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Toggle -->
+        <div class="flex items-center gap-2 md:hidden">
+          <a href="/guides/" class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-brand-100 text-brand-800 hover:bg-brand-200 transition-colors">
+            Guides
+          </a>
+          <button type="button" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu" class="p-2 rounded-lg text-stone-700 hover:bg-stone-100 focus:outline-none focus:ring-2 focus:ring-brand-accent">
+            <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav id="mobile-nav" class="hidden md:hidden border-t border-stone-200 bg-white px-4 py-3 space-y-1 shadow-lg" aria-label="Mobile Navigation">
+      <a href="/" class="block px-3 py-2 rounded-lg text-sm font-medium text-stone-800 hover:bg-brand-50 hover:text-brand-600">Home</a>
+      <a href="/#matrix" class="block px-3 py-2 rounded-lg text-sm font-medium text-stone-800 hover:bg-brand-50 hover:text-brand-600">Equipment Comparison Matrix</a>
+      <a href="/#calculator" class="block px-3 py-2 rounded-lg text-sm font-medium text-stone-800 hover:bg-brand-50 hover:text-brand-600">DDT &amp; Proofing Time Calculator</a>
+      <a href="/bake-schedule.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-stone-800 hover:bg-brand-50 hover:text-brand-600">Reverse Bake-Schedule Planner</a>
+      <a href="/hydration-calculator.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-stone-800 hover:bg-brand-50 hover:text-brand-600">Hydration &amp; Baker's % Calculator</a>
+      <a href="/fridge-charts.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-stone-800 hover:bg-brand-50 hover:text-brand-600">Printable Fridge Charts</a>
+      <a href="/about.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-stone-800 hover:bg-brand-50 hover:text-brand-600">About &amp; Methodology</a>
+      <a href="/guides/" class="block px-3 py-2 rounded-lg text-sm font-bold text-brand-700 bg-brand-50 hover:bg-brand-100">Proofing Guides &rarr;</a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="flex-grow max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
+    <nav class="flex items-center gap-2 text-xs text-stone-600 mb-5 no-print" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-brand-900">Home</a>
+      <span aria-hidden="true">/</span>
+      <span class="font-semibold text-brand-900">Reverse Bake-Schedule Planner</span>
+    </nav>
+
+    <header class="max-w-3xl mb-8">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200 mb-3">
+        Free Interactive Baker's Tool
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-serif font-bold text-brand-900 tracking-tight leading-tight">
+        Sourdough Reverse Bake-Schedule Planner
+      </h1>
+      <p class="mt-3 text-base text-stone-600 leading-relaxed">
+        Work backwards from your exact target oven time. Enter when you want fresh bread, your proofer or kitchen temperature, and overnight fridge retard hours to generate a printable timestamped schedule.
+      </p>
+    </header>
+
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-12">
+      <div class="lg:col-span-5 bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-5">
+        <div>
+          <label for="sched-bake-time" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">
+            Target Oven Load Time (Bake Day)
+          </label>
+          <input type="time" id="sched-bake-time" value="08:00" class="w-full bg-brand-50 border border-stone-300 rounded-lg px-3 py-2 text-sm font-medium text-brand-900 focus:outline-none focus:ring-2 focus:ring-brand-accent">
+        </div>
+
+        <div>
+          <label for="sched-temp" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">
+            Proofer / Bulk Fermentation Temp
+          </label>
+          <select id="sched-temp" class="w-full bg-brand-50 border border-stone-300 rounded-lg px-3 py-2 text-sm font-medium text-brand-900 focus:outline-none focus:ring-2 focus:ring-brand-accent">
+            <option value="70">70°F / 21°C (Cool Kitchen — ~7.0h bulk)</option>
+            <option value="74">74°F / 23°C (Mild — ~5.6h bulk)</option>
+            <option value="78" selected>78°F / 25.5°C (Proofer Gold Standard — ~4.5h bulk)</option>
+            <option value="82">82°F / 28°C (Warm Fast Rise — ~3.6h bulk)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="sched-retard" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">
+            Overnight Cold Retard Duration (38°F Fridge)
+          </label>
+          <select id="sched-retard" class="w-full bg-brand-50 border border-stone-300 rounded-lg px-3 py-2 text-sm font-medium text-brand-900 focus:outline-none focus:ring-2 focus:ring-brand-accent">
+            <option value="10">10 Hours (Shorter Overnight)</option>
+            <option value="14" selected>14 Hours (Classic Overnight Blister)</option>
+            <option value="18">18 Hours (Deeper Sourdough Tang)</option>
+            <option value="24">24 Hours (Extended Cold Ferment)</option>
+          </select>
+        </div>
+
+        <div class="pt-2 flex flex-wrap gap-2 no-print">
+          <button type="button" id="btn-copy-schedule" class="px-4 py-2 rounded-lg bg-brand-900 hover:bg-brand-800 text-white text-xs font-bold transition-colors">
+            Copy Schedule
+          </button>
+          <button type="button" class="btn-print-page px-4 py-2 rounded-lg border border-stone-300 bg-white hover:bg-stone-50 text-brand-900 text-xs font-bold transition-colors">
+            Print for Fridge
+          </button>
+        </div>
+
+        <div class="pt-4 border-t border-stone-200 text-xs text-stone-600 space-y-2 no-print">
+          <p class="font-bold text-brand-900 uppercase tracking-wider text-[11px]">Pair With Our Other Tools:</p>
+          <ul class="space-y-1">
+            <li><a href="/#calculator" class="text-brand-600 font-semibold underline">DDT Strike Water Temperature Calculator &rarr;</a></li>
+            <li><a href="/hydration-calculator.html" class="text-brand-600 font-semibold underline">Baker's Percentage &amp; Hydration Calculator &rarr;</a></li>
+            <li><a href="/fridge-charts.html" class="text-brand-600 font-semibold underline">Printable Sourdough Fridge Reference Charts &rarr;</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 bg-brand-900 text-white rounded-2xl p-6 sm:p-8 shadow-xl">
+        <div class="flex items-center justify-between pb-4 border-b border-brand-800 mb-4">
+          <span class="text-xs uppercase font-bold tracking-widest text-brand-400">Reverse Sourdough Bake Timeline</span>
+          <span class="text-xs text-stone-300">Auto-computed from oven time</span>
+        </div>
+        <ol id="sched-timeline" class="divide-y divide-brand-800/60"></ol>
+      </div>
+    </section>
+
+    <!-- Recommended Hardware Strip -->
+    <section class="bg-amber-50/70 border border-amber-200 rounded-2xl p-6 mb-12 no-print">
+      <h2 class="text-sm font-bold text-amber-900 uppercase tracking-wider mb-4">Tools That Keep Your Bake Schedule On Time</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white p-4 rounded-xl border border-amber-200/80 flex flex-col justify-between">
+          <div>
+            <h3 class="font-bold text-sm text-brand-900">Brød &amp; Taylor Folding Proofer (FP-105)</h3>
+            <p class="text-xs text-stone-600 mt-1">Locks bulk fermentation at an exact 78°F so your 4.5-hour rise never drifts to 8 hours.</p>
+          </div>
+          <a href="https://link.amazon/B08eMvBZJ" target="_blank" rel="sponsored nofollow noopener" class="mt-3 text-center py-2 px-3 rounded-lg bg-brand-accent hover:bg-brand-accentHover text-white text-xs font-bold">View on Amazon &rarr;</a>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-amber-200/80 flex flex-col justify-between">
+          <div>
+            <h3 class="font-bold text-sm text-brand-900">Brød &amp; Taylor Sourdough Home (SH-100)</h3>
+            <p class="text-xs text-stone-600 mt-1">Heats and cools your starter jar so levains peak right on the exact hour you need to mix.</p>
+          </div>
+          <a href="https://link.amazon/B0jhKWml5" target="_blank" rel="sponsored nofollow noopener" class="mt-3 text-center py-2 px-3 rounded-lg bg-brand-accent hover:bg-brand-accentHover text-white text-xs font-bold">View on Amazon &rarr;</a>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-amber-200/80 flex flex-col justify-between">
+          <div>
+            <h3 class="font-bold text-sm text-brand-900">Lodge 5-Qt Cast Iron Double Dutch Oven</h3>
+            <p class="text-xs text-stone-600 mt-1">Flip-and-bake skillet base traps steam cleanly for tall morning oven spring.</p>
+          </div>
+          <a href="https://link.amazon/B0gZd8KJ7" target="_blank" rel="sponsored nofollow noopener" class="mt-3 text-center py-2 px-3 rounded-lg bg-brand-accent hover:bg-brand-accentHover text-white text-xs font-bold">View on Amazon &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQs -->
+    <section class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-4">
+      <h2 class="text-2xl font-serif font-bold text-brand-900">Sourdough Scheduling FAQs</h2>
+      <div class="p-4 bg-brand-50 rounded-xl border border-stone-200">
+        <h3 class="font-bold text-sm text-brand-900">How long before mixing should I feed my sourdough starter?</h3>
+        <p class="text-sm text-stone-700 mt-1">At 78°F (25.5°C), a 1:2:2 levain peaks in roughly 4.5 to 5 hours. In a cooler 70°F kitchen, allow 7 to 8 hours for a domed 2.5×–3× peak.</p>
+      </div>
+      <div class="p-4 bg-brand-50 rounded-xl border border-stone-200">
+        <h3 class="font-bold text-sm text-brand-900">How long should sourdough cold retard in the refrigerator?</h3>
+        <p class="text-sm text-stone-700 mt-1">12 to 16 hours at 38°F–40°F is the sweet spot for blistered crusts, clean scoring, and balanced tang without risking over-proofing.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Unified Site Footer -->
+  <footer class="bg-brand-900 text-stone-300 py-12 border-t border-brand-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+        <div>
+          <a href="/" class="inline-flex items-center gap-2.5 mb-3">
+            <img src="/assets/favicon.svg" alt="" width="28" height="28" class="w-7 h-7 rounded-md">
+            <span class="font-heading font-bold text-lg text-white">Proofer<span class="text-brand-400">Guide</span></span>
+          </a>
+          <p class="text-sm text-stone-300 leading-relaxed">
+            Independent dough proofer spec index, thermal fermentation science, and DDT tools for artisan bakers.
+          </p>
+          <p class="mt-3 text-xs text-stone-400">
+            Contact: <a href="mailto:hello@prooferguide.com" class="text-brand-400 hover:text-white underline transition-colors">hello@prooferguide.com</a>
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xs font-bold text-white uppercase tracking-wider mb-3">Tools &amp; Specs</h2>
+          <ul class="space-y-2 text-sm">
+            <li><a href="/#matrix" class="text-stone-300 hover:text-white transition-colors">Equipment Comparison Matrix</a></li>
+            <li><a href="/#calculator" class="text-stone-300 hover:text-white transition-colors">DDT Water Temp Calculator</a></li>
+            <li><a href="/bake-schedule.html" class="text-stone-300 hover:text-white transition-colors">Reverse Bake-Schedule Planner</a></li>
+            <li><a href="/hydration-calculator.html" class="text-stone-300 hover:text-white transition-colors">Hydration &amp; Baker's % Calculator</a></li>
+            <li><a href="/fridge-charts.html" class="text-stone-300 hover:text-white transition-colors">Printable Sourdough Fridge Charts</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-xs font-bold text-white uppercase tracking-wider mb-3">Popular Guides</h2>
+          <ul class="space-y-2 text-sm">
+            <li><a href="/guides/brod-and-taylor-folding-proofer-setup-guide.html" class="text-stone-300 hover:text-white transition-colors">Brød &amp; Taylor FP-105 Setup</a></li>
+            <li><a href="/guides/sourdough-home-temperature-scheduling-guide.html" class="text-stone-300 hover:text-white transition-colors">Sourdough Home Schedules</a></li>
+            <li><a href="/guides/banneton-proofing-basket-sizing-care-guide.html" class="text-stone-300 hover:text-white transition-colors">Banneton Sizing &amp; Care</a></li>
+            <li><a href="/guides/diy-proofing-box-seedling-mat-thermostat-build.html" class="text-stone-300 hover:text-white transition-colors">DIY Seedling Mat Proofer</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-xs font-bold text-white uppercase tracking-wider mb-3">Site &amp; Legal</h2>
+          <ul class="space-y-2 text-sm">
+            <li><a href="/" class="text-stone-300 hover:text-white transition-colors">Home</a></li>
+            <li><a href="/guides/" class="text-stone-300 hover:text-white transition-colors">Proofing Guides Directory</a></li>
+            <li><a href="/about.html" class="text-stone-300 hover:text-white transition-colors">About &amp; Methodology</a></li>
+            <li><a href="/privacy-policy.html" class="text-stone-300 hover:text-white transition-colors">Privacy Policy</a></li>
+            <li><a href="/terms.html" class="text-stone-300 hover:text-white transition-colors">Terms of Use</a></li>
+            <li><button type="button" id="cookie-prefs-trigger" class="text-stone-300 hover:text-white transition-colors text-left">Cookie Preferences</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 border-t border-brand-800 text-xs text-stone-400 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p>ProoferGuide is an independent baking science and equipment resource. As an Amazon Associate I earn from qualifying purchases.</p>
+        <p>&copy; 2026 ProoferGuide.com. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightweight Analytics Consent Banner -->
+  <aside id="cookie-consent-banner" aria-label="Cookie preferences" class="hidden fixed bottom-4 inset-x-4 sm:left-auto sm:right-4 sm:max-w-md z-50 bg-brand-900 text-stone-200 border border-brand-700 rounded-xl shadow-2xl p-4 text-xs">
+    <p class="leading-relaxed">
+      We use optional Google Analytics cookies to understand which proofing guides and calculator features are most helpful. See our <a href="/privacy-policy.html" class="text-brand-400 underline hover:text-white">Privacy Policy</a>.
+    </p>
+    <div class="mt-3 flex items-center justify-end gap-2">
+      <button type="button" id="cookie-decline-btn" class="px-3 py-1.5 rounded-lg border border-stone-600 text-stone-200 hover:bg-brand-800 font-semibold transition-colors">
+        Decline
+      </button>
+      <button type="button" id="cookie-accept-btn" class="px-3.5 py-1.5 rounded-lg bg-brand-accent hover:bg-brand-accentHover text-white font-bold transition-colors">
+        Accept Analytics
+      </button>
+    </div>
+  </aside>
+
+  <script src="/assets/site.js" defer></script>
+  <script src="/assets/home.js" defer></script>
+</body>
+</html>

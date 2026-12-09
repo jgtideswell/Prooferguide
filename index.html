@@ -54,6 +54,29 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "ProoferGuide",
+  "url": "https://prooferguide.com/",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://prooferguide.com/assets/logo.png"
+  },
+  "email": "mailto:hello@prooferguide.com",
+  "description": "Independent dough proofer spec index, sourdough fermentation science, and interactive baker’s calculators."
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "ProoferGuide",
+  "alternateName": "ProoferGuide.com",
+  "url": "https://prooferguide.com/"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "Dough Fermentation & Desired Dough Temperature (DDT) Calculator",
   "url": "https://prooferguide.com/#calculator",
@@ -297,7 +320,9 @@
       <a href="/" class="block px-3 py-2 rounded-lg text-sm font-medium text-stone-800 hover:bg-brand-50 hover:text-brand-600">Home</a>
       <a href="/#matrix" class="block px-3 py-2 rounded-lg text-sm font-medium text-stone-800 hover:bg-brand-50 hover:text-brand-600">Equipment Comparison Matrix</a>
       <a href="/#calculator" class="block px-3 py-2 rounded-lg text-sm font-medium text-stone-800 hover:bg-brand-50 hover:text-brand-600">DDT &amp; Proofing Time Calculator</a>
-      <a href="/#buying-guide" class="block px-3 py-2 rounded-lg text-sm font-medium text-stone-800 hover:bg-brand-50 hover:text-brand-600">Buyer's Guide &amp; FAQs</a>
+      <a href="/bake-schedule.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-stone-800 hover:bg-brand-50 hover:text-brand-600">Reverse Bake-Schedule Planner</a>
+      <a href="/hydration-calculator.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-stone-800 hover:bg-brand-50 hover:text-brand-600">Hydration &amp; Baker's % Calculator</a>
+      <a href="/fridge-charts.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-stone-800 hover:bg-brand-50 hover:text-brand-600">Printable Fridge Charts</a>
       <a href="/about.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-stone-800 hover:bg-brand-50 hover:text-brand-600">About &amp; Methodology</a>
       <a href="/guides/" class="block px-3 py-2 rounded-lg text-sm font-bold text-brand-700 bg-brand-50 hover:bg-brand-100">Proofing Guides &rarr;</a>
     </nav>
@@ -898,6 +923,60 @@
           </div>
         </section>
 
+        <!-- Standalone Tools & Printable Reference Strip -->
+        <section class="space-y-4">
+          <h3 class="text-xl font-serif font-bold text-brand-900">
+            Free Dedicated Baker's Calculators &amp; Printable Fridge Charts
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <a href="/bake-schedule.html" class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm hover:border-brand-300 hover:shadow-md transition-all block">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-600">Standalone Tool</span>
+              <h4 class="font-bold text-sm text-brand-900 mt-1">Reverse Bake-Schedule Planner &rarr;</h4>
+              <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">Work backwards from your target oven time to calculate exact levain feed, bulk rise, coil fold, and cold retard timestamps.</p>
+            </a>
+            <a href="/hydration-calculator.html" class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm hover:border-brand-300 hover:shadow-md transition-all block">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-600">Standalone Tool</span>
+              <h4 class="font-bold text-sm text-brand-900 mt-1">Sourdough Hydration Calculator &rarr;</h4>
+              <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">Compute true total hydration including starter water and flour, baker's percentages, and scaled total dough weight.</p>
+            </a>
+            <a href="/fridge-charts.html" class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm hover:border-brand-300 hover:shadow-md transition-all block">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-600">Printable Reference</span>
+              <h4 class="font-bold text-sm text-brand-900 mt-1">Printable Fridge Charts &rarr;</h4>
+              <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">One-click print pack featuring our Sourdough Temperature Zone Chart, Poke Test Diagnostic, and Banneton Sizing Chart.</p>
+            </a>
+          </div>
+        </section>
+
+        <!-- Real-World Kitchen Workflow Gallery -->
+        <section class="space-y-4">
+          <h3 class="text-xl font-serif font-bold text-brand-900">
+            In the Kitchen: Core Proofing &amp; Bake Checkpoints
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <figure class="bg-white rounded-xl border border-stone-200 overflow-hidden shadow-sm">
+              <img src="/assets/photos/dough-temp-probe.jpg" alt="Probing internal sourdough dough temperature at 76.2°F inside a clear graduated polycarbonate bulk fermentation container" width="1280" height="720" loading="lazy" class="w-full aspect-video object-cover">
+              <figcaption class="p-3.5 text-xs text-stone-600 leading-relaxed">
+                <strong class="text-brand-900 block mb-0.5">1. Verify Core Dough Temp</strong>
+                Measure internal dough temperature right after mixing to dial in your <a href="/guides/desired-dough-temperature-ddt-calculator-guide.html" class="text-brand-600 font-semibold underline hover:text-brand-700">DDT target</a>.
+              </figcaption>
+            </figure>
+            <figure class="bg-white rounded-xl border border-stone-200 overflow-hidden shadow-sm">
+              <img src="/assets/photos/rattan-banneton-proofing.jpg" alt="Rice-flour-dusted sourdough boule resting in a coiled natural rattan banneton proofing basket next to a walnut UFO bread lame" width="1280" height="720" loading="lazy" class="w-full aspect-video object-cover">
+              <figcaption class="p-3.5 text-xs text-stone-600 leading-relaxed">
+                <strong class="text-brand-900 block mb-0.5">2. Shaped Proof &amp; Cold Retard</strong>
+                Support high-hydration dough in a <a href="/guides/banneton-proofing-basket-sizing-care-guide.html" class="text-brand-600 font-semibold underline hover:text-brand-700">properly sized rattan banneton</a> dusted with rice flour.
+              </figcaption>
+            </figure>
+            <figure class="bg-white rounded-xl border border-stone-200 overflow-hidden shadow-sm">
+              <img src="/assets/photos/artisan-sourdough-crumb.jpg" alt="Freshly baked artisan sourdough boule sliced open on an oak board showing open honeycomb crumb and blistered ear" width="1280" height="720" loading="lazy" class="w-full aspect-video object-cover">
+              <figcaption class="p-3.5 text-xs text-stone-600 leading-relaxed">
+                <strong class="text-brand-900 block mb-0.5">3. Steam-Trapped Oven Spring</strong>
+                Bake in a preheated <a href="/guides/lodge-5-quart-double-dutch-oven-vs-6-quart-enameled-sourdough.html" class="text-brand-600 font-semibold underline hover:text-brand-700">cast-iron Dutch oven</a> for maximum ear lift and open crumb.
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
         <section class="space-y-6 pt-4">
           <h3 class="text-xl font-serif font-bold text-brand-900">
             Frequently Asked Questions About Dough Proofing
@@ -990,8 +1069,9 @@
           <ul class="space-y-2 text-sm">
             <li><a href="/#matrix" class="text-stone-300 hover:text-white transition-colors">Equipment Comparison Matrix</a></li>
             <li><a href="/#calculator" class="text-stone-300 hover:text-white transition-colors">DDT Water Temp Calculator</a></li>
-            <li><a href="/#fit-guide" class="text-stone-300 hover:text-white transition-colors">Equipment Selection Nuances</a></li>
-            <li><a href="/guides/desired-dough-temperature-ddt-calculator-guide.html" class="text-stone-300 hover:text-white transition-colors">DDT Formula Guide</a></li>
+            <li><a href="/bake-schedule.html" class="text-stone-300 hover:text-white transition-colors">Reverse Bake-Schedule Planner</a></li>
+            <li><a href="/hydration-calculator.html" class="text-stone-300 hover:text-white transition-colors">Hydration &amp; Baker's % Calculator</a></li>
+            <li><a href="/fridge-charts.html" class="text-stone-300 hover:text-white transition-colors">Printable Sourdough Fridge Charts</a></li>
           </ul>
         </div>
 
