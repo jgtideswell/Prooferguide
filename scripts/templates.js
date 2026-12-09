@@ -146,6 +146,7 @@ function renderHeader(activeSection = 'home') {
       <a href="/#matrix" class="block px-3 py-2 rounded-lg text-sm font-medium text-stone-800 hover:bg-brand-50 hover:text-brand-600">Equipment Comparison Matrix</a>
       <a href="/#calculator" class="block px-3 py-2 rounded-lg text-sm font-medium text-stone-800 hover:bg-brand-50 hover:text-brand-600">DDT &amp; Proofing Time Calculator</a>
       <a href="/#buying-guide" class="block px-3 py-2 rounded-lg text-sm font-medium text-stone-800 hover:bg-brand-50 hover:text-brand-600">Buyer's Guide &amp; FAQs</a>
+      <a href="/about.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-stone-800 hover:bg-brand-50 hover:text-brand-600">About &amp; Methodology</a>
       <a href="/guides/" class="block px-3 py-2 rounded-lg text-sm font-bold text-brand-700 bg-brand-50 hover:bg-brand-100">All ${GUIDE_COUNT} Proofing Guides &rarr;</a>
     </nav>
   </header>`;
@@ -194,6 +195,7 @@ function renderFooter() {
           <ul class="space-y-2 text-sm">
             <li><a href="/" class="text-stone-300 hover:text-white transition-colors">Home</a></li>
             <li><a href="/guides/" class="text-stone-300 hover:text-white transition-colors">Complete Guides Index (${GUIDE_COUNT})</a></li>
+            <li><a href="/about.html" class="text-stone-300 hover:text-white transition-colors">About &amp; Methodology</a></li>
             <li><a href="/privacy-policy.html" class="text-stone-300 hover:text-white transition-colors">Privacy Policy</a></li>
             <li><a href="/terms.html" class="text-stone-300 hover:text-white transition-colors">Terms of Use</a></li>
             <li><button type="button" id="cookie-prefs-trigger" class="text-stone-300 hover:text-white transition-colors text-left">Cookie Preferences</button></li>

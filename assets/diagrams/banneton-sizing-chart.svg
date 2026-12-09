@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 300" role="img" aria-labelledby="ban-title ban-desc">
+  <title id="ban-title">Banneton Sizing &amp; Dutch Oven Pairing Chart by Dough Weight</title>
+  <desc id="ban-desc">Reference diagram matching 500g, 750g to 900g, and 1000g to 1200g dough weights to 8-inch, 9-inch round or 10-inch oval bannetons, and 5-quart vs 6-quart Dutch ovens.</desc>
+  <rect width="840" height="300" rx="16" fill="#FAF8F5" stroke="#E7E5E4" stroke-width="2"/>
+  <text x="420" y="34" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#231B17">Banneton &amp; Dutch Oven Sizing by Total Dough Weight</text>
+
+  <!-- Tier 1 -->
+  <g transform="translate(28,58)">
+    <rect width="246" height="218" rx="12" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5"/>
+    <rect width="246" height="32" rx="12" fill="#F5EFEB"/>
+    <text x="123" y="21" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#3D312A">SMALL: 500g – 650g Dough</text>
+    <circle cx="123" cy="96" r="34" fill="#F3DEC4" stroke="#C86D3B" stroke-width="2" stroke-dasharray="5 3"/>
+    <text x="123" y="100" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#231B17">8" Round</text>
+    <text x="123" y="156" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#231B17">~300g–350g Flour</text>
+    <text x="123" y="176" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#57534E">Best Basket: 8" Round / 9" Oval</text>
+    <text x="123" y="196" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#B05929">Dutch Oven: 4–5 Qt Pot</text>
+  </g>
+
+  <!-- Tier 2 (Most Popular) -->
+  <g transform="translate(297,58)">
+    <rect width="246" height="218" rx="12" fill="#FFFFFF" stroke="#C86D3B" stroke-width="2"/>
+    <rect width="246" height="32" rx="12" fill="#C86D3B"/>
+    <text x="123" y="21" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">STANDARD ★ 800g – 950g</text>
+    <ellipse cx="123" cy="96" rx="50" ry="34" fill="#F3DEC4" stroke="#B05929" stroke-width="2" stroke-dasharray="5 3"/>
+    <text x="123" y="100" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#231B17">9" Rd / 10" Ov</text>
+    <text x="123" y="156" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#231B17">500g Flour (Classic Loaf)</text>
+    <text x="123" y="176" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#57534E">Best Basket: 9" Round or 10" Oval</text>
+    <text x="123" y="196" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#B05929">Dutch Oven: Lodge 5-Qt Double</text>
+  </g>
+
+  <!-- Tier 3 -->
+  <g transform="translate(566,58)">
+    <rect width="246" height="218" rx="12" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5"/>
+    <rect width="246" height="32" rx="12" fill="#F5EFEB"/>
+    <text x="123" y="21" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#3D312A">LARGE: 1,000g – 1,250g</text>
+    <ellipse cx="123" cy="96" rx="58" ry="38" fill="#F3DEC4" stroke="#C86D3B" stroke-width="2" stroke-dasharray="5 3"/>
+    <text x="123" y="100" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#231B17">10" Rd / 11" Ov</text>
+    <text x="123" y="156" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#231B17">600g–700g Flour Country Boule</text>
+    <text x="123" y="176" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#57534E">Best Basket: 10" Round / 11" Oval</text>
+    <text x="123" y="196" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#B05929">Dutch Oven: Lodge 6-Qt Enameled</text>
+  </g>
+</svg>

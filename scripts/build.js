@@ -111,13 +111,26 @@ function buildHomePage() {
     ]
   };
 
+  const itemListSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'ProoferGuide Curated Dough Proofing & Sourdough Equipment Index',
+    numberOfItems: products.length,
+    itemListElement: products.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: p.name,
+      url: `${SITE_ORIGIN}/#matrix`
+    }))
+  };
+
   const head = renderHead({
-    title: 'ProoferGuide | Dough Proofer & Fermentation Box Spec Index',
+    title: 'ProoferGuide | Dough Proofer & Sourdough Equipment Spec Index',
     description:
-      `Compare dough proofing boxes, starter warmers, and fermentation chambers side-by-side. Verifiable internal usable dimensions, temperature controls, DDT calculator, and ${guides.length} setup and tool-comparison guides.`,
+      `Compare ${products.length} curated dough proofers, starter warmers, pizza boxes, bannetons, and sourdough baking essentials side-by-side. Interactive DDT calculator, reverse bake-schedule planner, hydration calculator, and ${guides.length} guides.`,
     canonicalPath: '/',
     ogType: 'website',
-    jsonLdBlocks: [webAppSchema, faqSchema]
+    jsonLdBlocks: [webAppSchema, faqSchema, itemListSchema]
   });
 
   const html = `${head}
@@ -149,6 +162,53 @@ ${renderHeader('home')}
       <p class="mt-3 text-xs text-stone-600">
         Independent &amp; reader-supported. As an Amazon Associate I earn from qualifying purchases.
       </p>
+
+      <!-- Top Picks at a Glance (Quick-Pick Strip) -->
+      <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left no-print">
+        <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-brand-100 text-brand-800 border border-brand-200">Best Overall Proofer</span>
+            <h2 class="font-bold text-sm text-brand-900 mt-2 leading-snug">Brød &amp; Taylor FP-105 Folding Proofer</h2>
+            <p class="text-xs text-stone-600 mt-1">Radiant base plate, stainless water tray (80% RH), and fold-flat storage.</p>
+          </div>
+          <a href="https://link.amazon/B08eMvBZJ" target="_blank" rel="sponsored nofollow noopener" class="mt-3 inline-flex items-center justify-center w-full py-2 px-3 rounded-lg bg-brand-accent hover:bg-brand-accentHover text-white text-xs font-bold transition-colors">
+            View on Amazon &rarr;
+          </a>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-50 text-blue-800 border border-blue-200">Best Starter Control</span>
+            <h2 class="font-bold text-sm text-brand-900 mt-2 leading-snug">Brød &amp; Taylor Sourdough Home (SH-100)</h2>
+            <p class="text-xs text-stone-600 mt-1">Heats &amp; actively cools (41°F–122°F) for clockwork weekly starter schedules.</p>
+          </div>
+          <a href="https://link.amazon/B0jhKWml5" target="_blank" rel="sponsored nofollow noopener" class="mt-3 inline-flex items-center justify-center w-full py-2 px-3 rounded-lg bg-brand-accent hover:bg-brand-accentHover text-white text-xs font-bold transition-colors">
+            View on Amazon &rarr;
+          </a>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">Best Pizza Proofing Box</span>
+            <h2 class="font-bold text-sm text-brand-900 mt-2 leading-snug">DoughMate Artisan Dough Tray Kit</h2>
+            <p class="text-xs text-stone-600 mt-1">NSF commercial interlocking trays for 6–12 pizza balls + steel scraper.</p>
+          </div>
+          <a href="https://link.amazon/B0b5VbSDT" target="_blank" rel="sponsored nofollow noopener" class="mt-3 inline-flex items-center justify-center w-full py-2 px-3 rounded-lg bg-brand-accent hover:bg-brand-accentHover text-white text-xs font-bold transition-colors">
+            View on Amazon &rarr;
+          </a>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-200">Best Baking Vessel</span>
+            <h2 class="font-bold text-sm text-brand-900 mt-2 leading-snug">Lodge 5-Qt Cast Iron Double Dutch Oven</h2>
+            <p class="text-xs text-stone-600 mt-1">Flip-and-bake shallow skillet base traps steam with zero hand burns.</p>
+          </div>
+          <a href="https://link.amazon/B0gZd8KJ7" target="_blank" rel="sponsored nofollow noopener" class="mt-3 inline-flex items-center justify-center w-full py-2 px-3 rounded-lg bg-brand-accent hover:bg-brand-accentHover text-white text-xs font-bold transition-colors">
+            View on Amazon &rarr;
+          </a>
+        </div>
+      </div>
 
       <!-- Filter, Search, Sort & Unit Controls Bar -->
       <div class="mt-8 bg-white p-4 rounded-xl border border-stone-200 shadow-sm space-y-4">
@@ -261,22 +321,36 @@ ${renderHeader('home')}
       </p>
     </section>
 
-    <!-- Interactive DDT & Fermentation Calculator Tool Section -->
+    <!-- Interactive Baker's Tool Suite (DDT | Reverse Schedule | Hydration %) -->
     <section id="calculator" class="py-12 bg-white border-y border-stone-200 scroll-mt-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl mb-8">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200 mb-3">
-            Interactive Baker's Tool &bull; Imperial &amp; Metric Synced
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-serif font-bold text-brand-900 tracking-tight">
-            DDT Water Temperature &amp; Proofing Time Calculator
-          </h2>
-          <p class="text-sm sm:text-base text-stone-600 mt-2">
-            Compute your exact strike water temperature using the 4-factor sourdough or 3-factor straight-dough Desired Dough Temperature (DDT) formula, estimate bulk fermentation hours, and get matched proofer settings.
-          </p>
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div class="max-w-3xl">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200 mb-3">
+              Interactive Baker's Tool Suite &bull; Imperial &amp; Metric Synced
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-serif font-bold text-brand-900 tracking-tight">
+              DDT Calculator, Bake-Schedule Planner &amp; Hydration Engine
+            </h2>
+            <p class="text-sm sm:text-base text-stone-600 mt-2">
+              Compute strike water temperature, work backwards from your target oven time, or dial in exact baker’s percentage gram weights.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 no-print" role="tablist" aria-label="Interactive Baker's Tools">
+            <button type="button" role="tab" aria-selected="true" data-tool="ddt" class="tool-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-brand-900 text-white shadow-sm">
+              1. DDT &amp; Proofing Time
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-tool="schedule" class="tool-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-brand-50 text-stone-700 border border-stone-200 hover:bg-stone-100">
+              2. Reverse Bake Schedule
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-tool="hydration" class="tool-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-brand-50 text-stone-700 border border-stone-200 hover:bg-stone-100">
+              3. Hydration &amp; Sizing %
+            </button>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- TAB 1: DDT & Proofing Time Calculator -->
+        <div id="tool-panel-ddt" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <!-- Inputs Form -->
           <div class="lg:col-span-5 bg-brand-50 border border-stone-200 rounded-2xl p-6 shadow-sm space-y-5">
             <div>
@@ -388,18 +462,164 @@ ${renderHeader('home')}
 
               <p id="res-formula-note" class="text-xs font-mono text-stone-300 mb-4"></p>
 
-              <div id="res-critique" class="text-xs sm:text-sm text-stone-200 leading-relaxed bg-brand-800/50 p-4 rounded-xl border border-brand-800 space-y-2 mb-6" aria-live="polite">
+              <div id="res-critique" class="text-xs sm:text-sm text-stone-200 leading-relaxed bg-brand-800/50 p-4 rounded-xl border border-brand-800 space-y-2 mb-4" aria-live="polite">
                 <!-- Populated by /assets/home.js -->
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 mb-6 no-print">
+                <button type="button" id="btn-share-ddt" class="px-3 py-1.5 rounded-lg bg-brand-800 hover:bg-stone-700 text-stone-200 text-xs font-semibold border border-stone-700 transition-colors">
+                  Copy Settings Link
+                </button>
+                <button type="button" class="btn-print-page px-3 py-1.5 rounded-lg bg-brand-800 hover:bg-stone-700 text-stone-200 text-xs font-semibold border border-stone-700 transition-colors">
+                  Print Bake Sheet
+                </button>
               </div>
             </div>
 
             <div id="res-accessory" class="pt-5 border-t border-brand-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div class="space-y-1">
-                <p id="accessory-title" class="text-sm font-bold text-white">Brød &amp; Taylor Folding Proofer (FP-105)</p>
+                <p id="accessory-title" class="text-sm font-bold text-white">Brød &amp; Taylor Folding Proofer &amp; Slow Cooker (FP-105)</p>
                 <p id="accessory-desc" class="text-xs text-stone-300">Radiant base plate with included water tray to maintain 80% RH and lock in 78°F bulk fermentation.</p>
               </div>
               <a id="accessory-btn" href="https://link.amazon/B08eMvBZJ" target="_blank" rel="sponsored nofollow noopener" class="whitespace-nowrap px-4 py-2.5 rounded-lg bg-brand-accent hover:bg-brand-accentHover text-white font-bold text-xs tracking-tight text-center transition-all shadow-md">
                 View Proofer on Amazon &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Reverse Bake-Schedule Planner -->
+        <div id="tool-panel-schedule" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 bg-brand-50 border border-stone-200 rounded-2xl p-6 shadow-sm space-y-5">
+            <div>
+              <label for="sched-bake-time" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">
+                Target Oven Load Time (Bake Day)
+              </label>
+              <input type="time" id="sched-bake-time" value="08:00" class="w-full bg-white border border-stone-300 rounded-lg px-3 py-2 text-sm font-medium text-brand-900 focus:outline-none focus:ring-2 focus:ring-brand-accent">
+            </div>
+
+            <div>
+              <label for="sched-temp" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">
+                Proofer / Bulk Fermentation Temp
+              </label>
+              <select id="sched-temp" class="w-full bg-white border border-stone-300 rounded-lg px-3 py-2 text-sm font-medium text-brand-900 focus:outline-none focus:ring-2 focus:ring-brand-accent">
+                <option value="70">70°F / 21°C (Cool Kitchen — ~7.0h bulk)</option>
+                <option value="74">74°F / 23°C (Mild — ~5.6h bulk)</option>
+                <option value="78" selected>78°F / 25.5°C (Proofer Gold Standard — ~4.5h bulk)</option>
+                <option value="82">82°F / 28°C (Warm Fast Rise — ~3.6h bulk)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="sched-retard" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">
+                Overnight Cold Retard Duration (38°F Fridge)
+              </label>
+              <select id="sched-retard" class="w-full bg-white border border-stone-300 rounded-lg px-3 py-2 text-sm font-medium text-brand-900 focus:outline-none focus:ring-2 focus:ring-brand-accent">
+                <option value="10">10 Hours (Shorter Overnight)</option>
+                <option value="14" selected>14 Hours (Classic Overnight Blister)</option>
+                <option value="18">18 Hours (Deeper Sourdough Tang)</option>
+                <option value="24">24 Hours (Extended Cold Ferment)</option>
+              </select>
+            </div>
+
+            <div class="pt-2 flex flex-wrap gap-2 no-print">
+              <button type="button" id="btn-copy-schedule" class="px-4 py-2 rounded-lg bg-brand-900 hover:bg-brand-800 text-white text-xs font-bold transition-colors">
+                Copy Schedule
+              </button>
+              <button type="button" class="btn-print-page px-4 py-2 rounded-lg border border-stone-300 bg-white hover:bg-stone-50 text-brand-900 text-xs font-bold transition-colors">
+                Print Schedule
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-brand-900 text-white rounded-2xl p-6 sm:p-8 shadow-xl">
+            <div class="flex items-center justify-between pb-4 border-b border-brand-800 mb-4">
+              <span class="text-xs uppercase font-bold tracking-widest text-brand-400">Reverse Sourdough Bake Timeline</span>
+              <span class="text-xs text-stone-300">Auto-computed from target oven time</span>
+            </div>
+            <ol id="sched-timeline" class="divide-y divide-brand-800/60">
+              <!-- Populated by /assets/home.js -->
+            </ol>
+          </div>
+        </div>
+
+        <!-- TAB 3: Baker's Percentage & Hydration Calculator -->
+        <div id="tool-panel-hydration" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 bg-brand-50 border border-stone-200 rounded-2xl p-6 shadow-sm space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="hyd-flour" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">
+                  Flour per Loaf (g)
+                </label>
+                <input type="number" id="hyd-flour" value="500" min="200" max="1500" step="25" class="w-full bg-white border border-stone-300 rounded-lg px-3 py-2 text-sm font-medium text-brand-900 focus:outline-none focus:ring-2 focus:ring-brand-accent">
+              </div>
+              <div>
+                <label for="hyd-loaves" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">
+                  Number of Loaves
+                </label>
+                <input type="number" id="hyd-loaves" value="1" min="1" max="12" step="1" class="w-full bg-white border border-stone-300 rounded-lg px-3 py-2 text-sm font-medium text-brand-900 focus:outline-none focus:ring-2 focus:ring-brand-accent">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label for="hyd-water-pct" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">
+                  Hydration (%)
+                </label>
+                <input type="number" id="hyd-water-pct" value="75" min="55" max="95" step="1" class="w-full bg-white border border-stone-300 rounded-lg px-3 py-2 text-sm font-medium text-brand-900 focus:outline-none focus:ring-2 focus:ring-brand-accent">
+              </div>
+              <div>
+                <label for="hyd-levain-pct" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">
+                  Levain (%)
+                </label>
+                <input type="number" id="hyd-levain-pct" value="20" min="5" max="35" step="1" class="w-full bg-white border border-stone-300 rounded-lg px-3 py-2 text-sm font-medium text-brand-900 focus:outline-none focus:ring-2 focus:ring-brand-accent">
+              </div>
+              <div>
+                <label for="hyd-salt-pct" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">
+                  Salt (%)
+                </label>
+                <input type="number" id="hyd-salt-pct" value="2" min="1" max="3.5" step="0.1" class="w-full bg-white border border-stone-300 rounded-lg px-3 py-2 text-sm font-medium text-brand-900 focus:outline-none focus:ring-2 focus:ring-brand-accent">
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-brand-900 text-white rounded-2xl p-6 sm:p-8 shadow-xl space-y-6">
+            <div class="flex items-center justify-between pb-4 border-b border-brand-800">
+              <span class="text-xs uppercase font-bold tracking-widest text-brand-400">Exact Gram Formula</span>
+              <span id="hyd-out-perloaf" class="px-2.5 py-0.5 rounded text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">985 g / loaf</span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+              <div class="bg-brand-800/70 p-3 rounded-xl border border-brand-800">
+                <span class="text-[10px] uppercase text-stone-300 font-bold block">Total Flour</span>
+                <p id="hyd-out-flour" class="text-lg font-black text-white mt-1">500 g</p>
+              </div>
+              <div class="bg-brand-800/70 p-3 rounded-xl border border-brand-800">
+                <span class="text-[10px] uppercase text-stone-300 font-bold block">Water</span>
+                <p id="hyd-out-water" class="text-lg font-black text-brand-400 mt-1">375 g</p>
+              </div>
+              <div class="bg-brand-800/70 p-3 rounded-xl border border-brand-800">
+                <span class="text-[10px] uppercase text-stone-300 font-bold block">Levain</span>
+                <p id="hyd-out-levain" class="text-lg font-black text-white mt-1">100 g</p>
+              </div>
+              <div class="bg-brand-800/70 p-3 rounded-xl border border-brand-800">
+                <span class="text-[10px] uppercase text-stone-300 font-bold block">Salt</span>
+                <p id="hyd-out-salt" class="text-lg font-black text-white mt-1">10 g</p>
+              </div>
+              <div class="bg-brand-800/70 p-3 rounded-xl border border-brand-800 col-span-2 sm:col-span-1">
+                <span class="text-[10px] uppercase text-stone-300 font-bold block">Total Dough</span>
+                <p id="hyd-out-total" class="text-lg font-black text-emerald-300 mt-1">985 g</p>
+              </div>
+            </div>
+
+            <div id="hyd-style-note" class="text-xs sm:text-sm text-stone-200 leading-relaxed bg-brand-800/50 p-4 rounded-xl border border-brand-800"></div>
+
+            <div class="pt-4 border-t border-brand-800 flex flex-wrap items-center justify-between gap-3">
+              <a href="https://link.amazon/B07lYj96w" target="_blank" rel="sponsored nofollow noopener" class="text-xs font-bold text-brand-400 hover:text-white underline">
+                Weigh accurately with the OXO 11-lb Pull-Out Scale &rarr;
+              </a>
+              <a id="hyd-vessel-btn" href="https://link.amazon/B0gZd8KJ7" target="_blank" rel="sponsored nofollow noopener" class="px-4 py-2 rounded-lg bg-brand-accent hover:bg-brand-accentHover text-white font-bold text-xs transition-colors">
+                View 5-Qt Double Dutch on Amazon &rarr;
               </a>
             </div>
           </div>
@@ -1221,6 +1441,56 @@ ${renderFooter()}
 </html>
 `;
 
+  const aboutSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: 'About ProoferGuide & Equipment Evaluation Methodology',
+    url: `${SITE_ORIGIN}/about.html`,
+    description: 'Learn how ProoferGuide evaluates dough proofing boxes, starter warmers, bannetons, and sourdough baking hardware.'
+  };
+
+  const aboutHtml = `${renderHead({
+    title: 'About ProoferGuide & Evaluation Methodology | ProoferGuide',
+    description: 'How ProoferGuide evaluates dough proofing chambers, starter warmers, pizza boxes, and sourdough baking tools with thermal and dimensional criteria.',
+    canonicalPath: '/about.html',
+    jsonLdBlocks: [aboutSchema]
+  })}
+<body class="bg-brand-50 text-brand-900 font-sans antialiased min-h-screen flex flex-col selection:bg-brand-accent selection:text-white">
+${renderHeader('about')}
+  <main id="main-content" class="flex-grow max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
+    <div class="bg-white rounded-xl shadow-sm border border-stone-200 p-8 sm:p-12">
+      <span class="inline-block px-3 py-1 rounded-full bg-brand-100 text-brand-800 text-xs font-bold uppercase tracking-wider mb-3">Editorial Standards</span>
+      <h1 class="text-3xl sm:text-4xl font-serif font-bold text-brand-900 mb-4">About ProoferGuide &amp; Our Methodology</h1>
+      <p class="text-sm text-stone-600 mb-8">Independent dough fermentation science, spec verification, and baker's tools.</p>
+
+      <div class="prose prose-stone max-w-none text-sm leading-relaxed">
+        <p><strong>ProoferGuide.com</strong> was built to solve a frustrating gap in home artisan baking: finding reliable, side-by-side specifications for dough proofers, starter warmers, bulk fermentation tubs, and core sourdough tools without wading through vague marketing claims.</p>
+
+        <h2>How We Evaluate Proofing Equipment</h2>
+        <ul>
+          <li><strong>Thermal Stability &amp; Heat Transfer:</strong> We distinguish between radiant base heating, Peltier thermoelectric heating/cooling, and passive airtight insulation—and note real-world dough core behavior versus air probe readings.</li>
+          <li><strong>Usable Internal Dimensions:</strong> External box footprints can mislead. We focus on usable internal clearance (whether a 6-quart Cambro tub, two 9-inch bannetons, or a standard quart starter jar actually fits).</li>
+          <li><strong>Humidity &amp; Crust Protection:</strong> We evaluate whether a chamber maintains 75%–85% RH without dripping condensation onto shaped dough.</li>
+          <li><strong>Sanitization &amp; Longevity:</strong> Warm, humid chambers invite mold if poorly designed; we highlight wipe-clean rigid walls, dishwasher-safe tubs, and proper drying practices for rattan bannetons.</li>
+        </ul>
+
+        <h2>Interactive Baker's Tools</h2>
+        <p>Our free homepage <a href="/#calculator">Baker's Tool Suite</a> combines a 4-factor sourdough &amp; 3-factor straight-dough Desired Dough Temperature (DDT) calculator, a Reverse Bake-Schedule Planner, and a Baker's Percentage &amp; Hydration Calculator synced between Imperial (°F) and Metric (°C).</p>
+
+        <h2>Reader Support &amp; Affiliate Transparency</h2>
+        <p>ProoferGuide is independently funded through the Amazon Services LLC Associates Program. When you purchase a tool through our links, we may earn a small commission at zero extra cost to you. We curate a focused catalog of proven, actively stocked equipment rather than padding lists with unavailable private-label gadgets.</p>
+
+        <h2>Contact &amp; Corrections</h2>
+        <p>Spot a spec update or want to suggest a guide? Reach us anytime at <a href="mailto:hello@prooferguide.com">hello@prooferguide.com</a>.</p>
+      </div>
+    </div>
+  </main>
+${renderFooter()}
+</body>
+</html>
+`;
+
+  fs.writeFileSync(path.join(ROOT, 'about.html'), aboutHtml, 'utf8');
   fs.writeFileSync(path.join(ROOT, 'privacy-policy.html'), privacyHtml, 'utf8');
   fs.writeFileSync(path.join(ROOT, 'terms.html'), termsHtml, 'utf8');
   fs.writeFileSync(path.join(ROOT, '404.html'), notFoundHtml, 'utf8');
@@ -1237,7 +1507,7 @@ Sitemap: ${SITE_ORIGIN}/sitemap.xml
 `;
   fs.writeFileSync(path.join(ROOT, 'robots.txt'), robotsTxt, 'utf8');
 
-  const lastmod = '2026-12-07';
+  const lastmod = '2026-12-09';
   const urls = [
     { loc: `${SITE_ORIGIN}/`, changefreq: 'weekly', priority: '1.0' },
     { loc: `${SITE_ORIGIN}/guides/`, changefreq: 'weekly', priority: '0.9' },
@@ -1246,6 +1516,7 @@ Sitemap: ${SITE_ORIGIN}/sitemap.xml
       changefreq: 'monthly',
       priority: '0.8'
     })),
+    { loc: `${SITE_ORIGIN}/about.html`, changefreq: 'monthly', priority: '0.5' },
     { loc: `${SITE_ORIGIN}/privacy-policy.html`, changefreq: 'yearly', priority: '0.3' },
     { loc: `${SITE_ORIGIN}/terms.html`, changefreq: 'yearly', priority: '0.3' }
   ];

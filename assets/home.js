@@ -13,7 +13,7 @@
   const imperialBtn = document.getElementById('unit-imperial');
   const metricBtn = document.getElementById('unit-metric');
 
-  // Calculator elements
+  // DDT Calculator elements
   const doughSelect = document.getElementById('calc-dough');
   const prooferTempSelect = document.getElementById('calc-proofer-temp');
   const riseSelect = document.getElementById('calc-rise');
@@ -46,7 +46,9 @@
       .replace(/"/g, '&quot;');
   }
 
-  // Update per-category counts on filter buttons
+  // -------------------------------------------------------------------------
+  // 1. Comparison Matrix Logic
+  // -------------------------------------------------------------------------
   function updateFilterCounts() {
     const counts = {
       all: products.length,
@@ -77,15 +79,9 @@
       return haystack.includes(q);
     });
 
-    if (currentSort === 'price-asc') {
-      return [...list].sort((a, b) => a.priceRank - b.priceRank);
-    }
-    if (currentSort === 'price-desc') {
-      return [...list].sort((a, b) => b.priceRank - a.priceRank);
-    }
-    if (currentSort === 'temp-desc') {
-      return [...list].sort((a, b) => b.maxTempF - a.maxTempF);
-    }
+    if (currentSort === 'price-asc') return [...list].sort((a, b) => a.priceRank - b.priceRank);
+    if (currentSort === 'price-desc') return [...list].sort((a, b) => b.priceRank - a.priceRank);
+    if (currentSort === 'temp-desc') return [...list].sort((a, b) => b.maxTempF - a.maxTempF);
     return list;
   }
 
@@ -96,13 +92,8 @@
 
     const filtered = getFilteredProducts();
     const countLabel = document.getElementById('matrix-showing-count');
-    if (countLabel) {
-      countLabel.textContent = `Showing ${filtered.length} of ${products.length} units`;
-    }
-
-    if (emptyState) {
-      emptyState.classList.toggle('hidden', filtered.length > 0);
-    }
+    if (countLabel) countLabel.textContent = `Showing ${filtered.length} of ${products.length} items`;
+    if (emptyState) emptyState.classList.toggle('hidden', filtered.length > 0);
 
     filtered.forEach((p) => {
       const tempDisplay = currentUnit === 'imperial' ? p.tempF : p.tempC;
@@ -111,7 +102,6 @@
         ? '<span class="inline-block mt-1.5 text-[10px] uppercase font-bold tracking-wider text-blue-800 bg-blue-50 border border-blue-200 px-1.5 py-0.5 rounded">Active Cooling</span>'
         : '';
 
-      // Desktop Row
       const row = document.createElement('tr');
       row.className = 'hover:bg-brand-50/70 transition-colors border-b border-stone-200';
       row.innerHTML = `
@@ -144,7 +134,6 @@
       `;
       tbody.appendChild(row);
 
-      // Mobile Card
       const card = document.createElement('article');
       card.className = 'bg-white p-4 rounded-xl border border-stone-200 shadow-sm space-y-3';
       card.innerHTML = `
@@ -188,7 +177,36 @@
     });
   }
 
-  // Sync Calculator Inputs when switching Imperial <-> Metric
+  // -------------------------------------------------------------------------
+  // 2. Baker's Tool Suite Tabs (DDT | Reverse Schedule | Hydration %)
+  // -------------------------------------------------------------------------
+  const toolTabBtns = document.querySelectorAll('.tool-tab-btn');
+  const toolPanels = {
+    ddt: document.getElementById('tool-panel-ddt'),
+    schedule: document.getElementById('tool-panel-schedule'),
+    hydration: document.getElementById('tool-panel-hydration')
+  };
+
+  function selectToolTab(tabName) {
+    toolTabBtns.forEach((btn) => {
+      const active = btn.getAttribute('data-tool') === tabName;
+      btn.setAttribute('aria-selected', String(active));
+      btn.className = active
+        ? 'tool-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-brand-900 text-white shadow-sm'
+        : 'tool-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-brand-50 text-stone-700 border border-stone-200 hover:bg-stone-100';
+    });
+    Object.entries(toolPanels).forEach(([key, panel]) => {
+      if (panel) panel.classList.toggle('hidden', key !== tabName);
+    });
+  }
+
+  toolTabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => selectToolTab(btn.getAttribute('data-tool')));
+  });
+
+  // -------------------------------------------------------------------------
+  // 3. Tool 1: DDT & Proofing Time Calculator (with URL Sharing)
+  // -------------------------------------------------------------------------
   function convertCalculatorInputs(newUnit) {
     if (!roomInput || !flourInput || !levainInput) return;
     const isMetric = newUnit === 'metric';
@@ -210,7 +228,6 @@
     if (levainLabel) levainLabel.textContent = isMetric ? 'Levain / Starter Temp (°C)' : 'Levain / Starter Temp (°F)';
   }
 
-  // Interactive DDT & Proofing Time Calculator
   function runCalculator() {
     if (!doughSelect || !prooferTempSelect || !riseSelect) return;
 
@@ -219,39 +236,23 @@
     const riseTarget = parseInt(riseSelect.value, 10);
     const isSourdough = dough === 'sourdough';
 
-    if (levainWrapper) {
-      levainWrapper.classList.toggle('hidden', !isSourdough);
-    }
+    if (levainWrapper) levainWrapper.classList.toggle('hidden', !isSourdough);
 
     const rawRoom = parseFloat(roomInput.value);
     const rawFlour = parseFloat(flourInput.value);
     const rawLevain = parseFloat(levainInput.value);
 
-    const roomTempF = Number.isNaN(rawRoom)
-      ? 70
-      : currentUnit === 'metric'
-      ? cToF(rawRoom)
-      : rawRoom;
-    const flourTempF = Number.isNaN(rawFlour)
-      ? 68
-      : currentUnit === 'metric'
-      ? cToF(rawFlour)
-      : rawFlour;
-    const levainTempF = Number.isNaN(rawLevain)
-      ? 76
-      : currentUnit === 'metric'
-      ? cToF(rawLevain)
-      : rawLevain;
+    const roomTempF = Number.isNaN(rawRoom) ? 70 : currentUnit === 'metric' ? cToF(rawRoom) : rawRoom;
+    const flourTempF = Number.isNaN(rawFlour) ? 68 : currentUnit === 'metric' ? cToF(rawFlour) : rawFlour;
+    const levainTempF = Number.isNaN(rawLevain) ? 76 : currentUnit === 'metric' ? cToF(rawLevain) : rawLevain;
     const frictionF = parseFloat(mixingSelect.value) || 2;
 
-    // Target DDT by dough style (°F)
     let targetDDTF = 78;
     if (dough === 'brioche') targetDDTF = 74;
     else if (dough === 'pizza') targetDDTF = 72;
     else if (dough === 'rye') targetDDTF = 84;
     else if (dough === 'yeast-lean') targetDDTF = 76;
 
-    // 4-factor formula for sourdough/levain; 3-factor for straight doughs
     let waterTempF;
     let formulaText;
     if (isSourdough) {
@@ -276,11 +277,8 @@
         resWaterSecondary.textContent = `${waterTempF}°F strike water`;
       }
     }
-    if (resFormula) {
-      resFormula.textContent = formulaText;
-    }
+    if (resFormula) resFormula.textContent = formulaText;
 
-    // Estimate Bulk Fermentation Hours (with proper total-minute rounding — never shows Xh 60m)
     let baseHours = 4.5;
     if (dough === 'yeast-lean') baseHours = 1.5;
     else if (dough === 'brioche') baseHours = 3.0;
@@ -297,11 +295,8 @@
     const displayMins = totalMinutes % 60;
 
     document.getElementById('res-bulk-time').textContent = `${displayHours}h ${displayMins}m`;
-    const lowRange = (totalHours * 0.9).toFixed(1);
-    const highRange = (totalHours * 1.1).toFixed(1);
-    document.getElementById('res-bulk-range').textContent = `${lowRange}h – ${highRange}h window`;
+    document.getElementById('res-bulk-range').textContent = `${(totalHours * 0.9).toFixed(1)}h – ${(totalHours * 1.1).toFixed(1)}h window`;
 
-    // Humidity target
     let rh = '80% RH';
     let rhSub = 'Water tray required';
     if (dough === 'brioche') {
@@ -317,7 +312,6 @@
     document.getElementById('res-humidity').textContent = rh;
     document.getElementById('res-humidity-sub').textContent = rhSub;
 
-    // Dynamic Status Badge + Extreme Water Temp Warnings
     const badge = document.getElementById('proof-status-badge');
     let badgeText = 'Optimal Activity';
     let badgeClass = 'px-2.5 py-0.5 rounded text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
@@ -327,17 +321,16 @@
       badgeText = 'Ice Water Required';
       badgeClass = 'px-2.5 py-0.5 rounded text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-500/40';
       warnings.push(
-        `<p class="text-sky-300 font-semibold">❄️ Extreme Friction / Warm Kitchen Alert: Calculated water temp (${currentUnit === 'imperial' ? waterTempF + '°F' : waterTempC + '°C'}) is below freezing. Replace 15%–25% of your recipe water weight with crushed ice to hit target DDT.</p>`
+        `<p class="text-sky-300 font-semibold">❄️ Extreme Friction / Warm Kitchen Alert: Calculated water temp (${currentUnit === 'imperial' ? waterTempF + '°F' : waterTempC + '°C'}) is below freezing. Replace 15%–25% of your water weight with crushed ice to hit target DDT.</p>`
       );
     } else if (waterTempF > 115) {
       badgeText = 'Yeast Thermal Caution';
       badgeClass = 'px-2.5 py-0.5 rounded text-xs font-bold bg-red-500/20 text-red-300 border border-red-500/40';
       warnings.push(
-        `<p class="text-red-300 font-semibold">⚠️ Hot Strike Water Warning: ${currentUnit === 'imperial' ? waterTempF + '°F' : waterTempC + '°C'} water can scald yeast on direct contact. Mix water into cold flour first (autolyse) before adding starter or commercial yeast.</p>`
+        `<p class="text-red-300 font-semibold">⚠️ Hot Strike Water Warning: ${currentUnit === 'imperial' ? waterTempF + '°F' : waterTempC + '°C'} water can scald yeast on direct contact. Mix water into cold flour first (autolyse) before adding levain or yeast.</p>`
       );
     }
 
-    // Critique & Hardware Recommendation
     let critiqueHtml = '';
     let accessoryTitle = 'Brød & Taylor Folding Proofer & Slow Cooker (FP-105)';
     let accessoryDesc = `Radiant base plate with included water tray to maintain ${rh} and hold ${fmtTemp(prooferTempF)} steadily.`;
@@ -351,33 +344,33 @@
         badgeText = 'Fast High-Acid Zone';
         badgeClass = 'px-2.5 py-0.5 rounded text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40';
       }
-      critiqueHtml = `<p><strong>Sourdough Fermentation:</strong> Holding a steady <strong>${fmtTemp(prooferTempF)}</strong> keeps wild yeast and lactic acid bacteria balanced. Track aliquot volume rise closely rather than the clock; shape once dough reaches ${riseTarget}% expansion with domed edges.</p>`;
+      critiqueHtml = `<p><strong>Sourdough Fermentation:</strong> Holding a steady <strong>${fmtTemp(prooferTempF)}</strong> keeps wild yeast and lactic acid bacteria balanced. Track volume rise inside a graduated tub rather than the clock; shape at ${riseTarget}% expansion.</p>`;
     } else if (dough === 'brioche') {
       accessoryDesc = `Precision digital control keeps enriched butter solids safely below the critical ${fmtTemp(85)} melting point.`;
       if (prooferTempF > 80) {
         badgeText = 'Butter Melt Risk';
         badgeClass = 'px-2.5 py-0.5 rounded text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40';
-        critiqueHtml = `<p class="text-amber-300 font-semibold">⚠️ Butter Melting Warning: Chamber temps above ${fmtTemp(80)} risk liquifying butter in enriched brioche, causing grease pooling and dense crumb. Lower target to ${fmtTemp(74)}–${fmtTemp(78)}.</p>`;
+        critiqueHtml = `<p class="text-amber-300 font-semibold">⚠️ Butter Melting Warning: Chamber temps above ${fmtTemp(80)} risk liquifying butter in enriched brioche. Lower target to ${fmtTemp(74)}–${fmtTemp(78)}.</p>`;
       } else {
-        critiqueHtml = `<p><strong>Enriched Dough Protocol:</strong> Holding <strong>${fmtTemp(prooferTempF)}</strong> protects butter emulsification while supporting steady yeast lift across rich, high-sugar formulas.</p>`;
+        critiqueHtml = `<p><strong>Enriched Dough Protocol:</strong> Holding <strong>${fmtTemp(prooferTempF)}</strong> protects butter emulsification while supporting steady yeast lift.</p>`;
       }
     } else if (dough === 'pizza') {
       accessoryTitle = 'DoughMate Artisan Dough Tray Kit';
-      accessoryDesc = 'Airtight food-grade stacking box protects 6–12 pizza dough balls from crust skinning during ambient or 72h cold ferments.';
+      accessoryDesc = 'Airtight commercial stacking trays protect 6–12 pizza dough balls from crust skinning during ambient or 72h cold ferments.';
       accessoryUrl = 'https://link.amazon/B0b5VbSDT';
       if (warnings.length === 0) {
         badgeText = 'Long Ferment Schedule';
         badgeClass = 'px-2.5 py-0.5 rounded text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
       }
-      critiqueHtml = `<p><strong>Pizza Dough Management:</strong> At <strong>${fmtTemp(prooferTempF)}</strong>, expect a ~${displayHours}h ${displayMins}m bulk rise. For 24–72h cold fermentation, transfer balled dough into stackable airtight trays in the refrigerator.</p>`;
+      critiqueHtml = `<p><strong>Pizza Dough Management:</strong> At <strong>${fmtTemp(prooferTempF)}</strong>, expect a ~${displayHours}h ${displayMins}m bulk rise. For 24–72h cold fermentation, transfer balled dough into airtight trays in the refrigerator.</p>`;
     } else if (dough === 'rye') {
       if (prooferTempF < 82 && warnings.length === 0) {
         badgeText = 'Below Rye Acid Target';
         badgeClass = 'px-2.5 py-0.5 rounded text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40';
       }
-      critiqueHtml = `<p><strong>Rye Acidification:</strong> High-rye dough performs best at <strong>${fmtTemp(82)}–${fmtTemp(86)}</strong> to rapidly generate lactic acid and suppress amylase enzymes, preventing a gummy "starch attack" crumb.</p>`;
+      critiqueHtml = `<p><strong>Rye Acidification:</strong> High-rye dough performs best at <strong>${fmtTemp(82)}–${fmtTemp(86)}</strong> to rapidly generate lactic acid and prevent gummy starch breakdown.</p>`;
     } else {
-      critiqueHtml = `<p><strong>Commercial Yeast Proofing:</strong> Fast, predictable rise at <strong>${fmtTemp(prooferTempF)}</strong>. Keep the chamber water tray filled to prevent dry skinning on lean crusts.</p>`;
+      critiqueHtml = `<p><strong>Commercial Yeast Proofing:</strong> Fast, predictable rise at <strong>${fmtTemp(prooferTempF)}</strong>. Keep the chamber water tray filled to prevent crust skinning.</p>`;
     }
 
     if (badge) {
@@ -391,12 +384,234 @@
     document.getElementById('accessory-btn').href = accessoryUrl;
   }
 
-  // Event Listeners
+  // Shareable DDT Link copy
+  const shareDdtBtn = document.getElementById('btn-share-ddt');
+  if (shareDdtBtn) {
+    shareDdtBtn.addEventListener('click', () => {
+      const params = new URLSearchParams({
+        dough: doughSelect.value,
+        temp: prooferTempSelect.value,
+        rise: riseSelect.value,
+        room: roomInput.value,
+        flour: flourInput.value,
+        levain: levainInput.value,
+        mix: mixingSelect.value,
+        unit: currentUnit
+      });
+      const shareUrl = `${window.location.origin}${window.location.pathname}?${params.toString()}#calculator`;
+      window.history.replaceState(null, '', `?${params.toString()}#calculator`);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl).then(() => {
+          shareDdtBtn.textContent = '✓ Link Copied!';
+          setTimeout(() => {
+            shareDdtBtn.textContent = 'Copy Settings Link';
+          }, 2200);
+        });
+      }
+    });
+  }
+
+  function applyUrlParams() {
+    const params = new URLSearchParams(window.location.search);
+    if (!params.toString()) return;
+    if (params.get('unit') === 'metric') {
+      setUnit('metric', false);
+    }
+    if (params.get('dough') && doughSelect) doughSelect.value = params.get('dough');
+    if (params.get('temp') && prooferTempSelect) prooferTempSelect.value = params.get('temp');
+    if (params.get('rise') && riseSelect) riseSelect.value = params.get('rise');
+    if (params.get('room') && roomInput) roomInput.value = params.get('room');
+    if (params.get('flour') && flourInput) flourInput.value = params.get('flour');
+    if (params.get('levain') && levainInput) levainInput.value = params.get('levain');
+    if (params.get('mix') && mixingSelect) mixingSelect.value = params.get('mix');
+  }
+
+  // -------------------------------------------------------------------------
+  // 4. Tool 2: Reverse Bake-Schedule Planner
+  // -------------------------------------------------------------------------
+  const schedBakeTime = document.getElementById('sched-bake-time');
+  const schedTemp = document.getElementById('sched-temp');
+  const schedRetard = document.getElementById('sched-retard');
+  const schedTimeline = document.getElementById('sched-timeline');
+  const schedCopyBtn = document.getElementById('btn-copy-schedule');
+  let lastScheduleText = '';
+
+  function formatClock(totalMins) {
+    let dayOffset = 0;
+    let m = totalMins;
+    while (m < 0) {
+      m += 1440;
+      dayOffset -= 1;
+    }
+    while (m >= 1440) {
+      m -= 1440;
+      dayOffset += 1;
+    }
+    const hrs24 = Math.floor(m / 60);
+    const mins = m % 60;
+    const ampm = hrs24 >= 12 ? 'PM' : 'AM';
+    const hrs12 = hrs24 % 12 === 0 ? 12 : hrs24 % 12;
+    const dayTag = dayOffset === 0 ? 'Bake Day' : dayOffset === -1 ? 'Day Before' : `${Math.abs(dayOffset)} Days Before`;
+    return {
+      time: `${hrs12}:${String(mins).padStart(2, '0')} ${ampm}`,
+      day: dayTag
+    };
+  }
+
+  function runSchedulePlanner() {
+    if (!schedBakeTime || !schedTemp || !schedRetard || !schedTimeline) return;
+    const [hh, mm] = (schedBakeTime.value || '08:00').split(':').map((n) => parseInt(n, 10) || 0);
+    const bakeStartMins = hh * 60 + mm; // Oven load time
+    const chamberTempF = parseInt(schedTemp.value, 10) || 78;
+    const retardHours = parseInt(schedRetard.value, 10) || 14;
+
+    // Bulk fermentation estimate at temp (baseline 4.5h at 78°F for 50% rise)
+    const bulkHours = 4.5 * Math.pow(1.25, (78 - chamberTempF) / 4);
+    const bulkMins = Math.round(bulkHours * 60);
+    const levainPeakMins = Math.round(5 * Math.pow(1.25, (78 - chamberTempF) / 4) * 60);
+
+    const preheatStart = bakeStartMins - 45;
+    const shapeAndBasket = bakeStartMins - retardHours * 60;
+    const mixDough = shapeAndBasket - bulkMins;
+    const autolyse = mixDough - 45;
+    const feedLevain = mixDough - levainPeakMins;
+    const fold1 = mixDough + 30;
+    const fold2 = mixDough + 60;
+    const fold3 = mixDough + 90;
+    const uncover = bakeStartMins + 20;
+    const bakeDone = bakeStartMins + 45;
+
+    const steps = [
+      { at: feedLevain, title: 'Feed Levain (1:2:2)', note: `Hold at ${fmtTemp(chamberTempF)} until domed 2.5×–3× peak.` },
+      { at: autolyse, title: 'Autolyse Flour & Water', note: 'Weigh flour + DDT water; rest 45 min for gluten hydration.' },
+      { at: mixDough, title: 'Mix Levain & Salt (Bulk Begins)', note: 'Incorporate peak levain & 2% salt; transfer to graduated tub.' },
+      { at: fold1, title: 'Coil Fold #1', note: 'Gentle stretch & coil fold; return to proofing chamber.' },
+      { at: fold2, title: 'Coil Fold #2', note: 'Build dough tension; check core temp stays near target.' },
+      { at: fold3, title: 'Coil Fold #3 (Final Fold)', note: `Let rise undisturbed to ~50% volume (~${(bulkHours).toFixed(1)}h total bulk).` },
+      { at: shapeAndBasket, title: 'Shape & Load into Banneton', note: `Dust basket with rice flour, cover, and cold retard (${retardHours}h at 38°F–40°F).` },
+      { at: preheatStart, title: 'Preheat Oven & Dutch Oven', note: 'Preheat Lodge Dutch oven at 475°F (245°C) for 45 minutes.' },
+      { at: bakeStartMins, title: 'Score & Bake Covered (20 min)', note: 'Score cold dough at 35° angle; load via silicone sling; trap steam.' },
+      { at: uncover, title: 'Remove Lid & Bake (25 min)', note: 'Drop oven to 450°F (230°C) until deep mahogany crust & 205°F core.' },
+      { at: bakeDone, title: 'Cool on Wire Rack (1+ hour)', note: 'Let crumb set completely before slicing!' }
+    ];
+
+    schedTimeline.innerHTML = steps
+      .map((st) => {
+        const c = formatClock(st.at);
+        return `
+          <li class="flex items-start gap-3 py-2.5 border-b border-brand-800/80 last:border-0">
+            <div class="w-24 shrink-0">
+              <span class="text-xs font-extrabold text-brand-400 block">${c.time}</span>
+              <span class="text-[10px] uppercase tracking-wider text-stone-400">${c.day}</span>
+            </div>
+            <div>
+              <p class="text-xs sm:text-sm font-bold text-white">${escapeHtml(st.title)}</p>
+              <p class="text-xs text-stone-300 mt-0.5">${escapeHtml(st.note)}</p>
+            </div>
+          </li>
+        `;
+      })
+      .join('');
+
+    lastScheduleText =
+      `ProoferGuide Sourdough Schedule (Bake @ ${formatClock(bakeStartMins).time}, Chamber ${fmtTemp(chamberTempF)}, ${retardHours}h Cold Retard)\n` +
+      steps.map((st) => {
+        const c = formatClock(st.at);
+        return `- [${c.day} ${c.time}] ${st.title}: ${st.note}`;
+      }).join('\n');
+  }
+
+  [schedBakeTime, schedTemp, schedRetard].forEach((el) => {
+    if (el) el.addEventListener('change', runSchedulePlanner);
+  });
+
+  if (schedCopyBtn) {
+    schedCopyBtn.addEventListener('click', () => {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastScheduleText).then(() => {
+          schedCopyBtn.textContent = '✓ Schedule Copied!';
+          setTimeout(() => {
+            schedCopyBtn.textContent = 'Copy Schedule';
+          }, 2200);
+        });
+      }
+    });
+  }
+
+  // -------------------------------------------------------------------------
+  // 5. Tool 3: Baker's Percentage & Hydration Calculator
+  // -------------------------------------------------------------------------
+  const hydFlour = document.getElementById('hyd-flour');
+  const hydWaterPct = document.getElementById('hyd-water-pct');
+  const hydLevainPct = document.getElementById('hyd-levain-pct');
+  const hydSaltPct = document.getElementById('hyd-salt-pct');
+  const hydLoaves = document.getElementById('hyd-loaves');
+
+  function runHydrationCalc() {
+    if (!hydFlour || !hydWaterPct || !hydLevainPct || !hydSaltPct || !hydLoaves) return;
+    const loaves = Math.max(1, parseInt(hydLoaves.value, 10) || 1);
+    const flourPerLoaf = Math.max(100, parseFloat(hydFlour.value) || 500);
+    const waterPct = Math.min(100, Math.max(50, parseFloat(hydWaterPct.value) || 75));
+    const levainPct = Math.min(40, Math.max(5, parseFloat(hydLevainPct.value) || 20));
+    const saltPct = Math.min(4, Math.max(1, parseFloat(hydSaltPct.value) || 2));
+
+    const totalFlour = Math.round(flourPerLoaf * loaves);
+    const totalWater = Math.round((totalFlour * waterPct) / 100);
+    const totalLevain = Math.round((totalFlour * levainPct) / 100);
+    const totalSalt = Math.round(((totalFlour * saltPct) / 100) * 10) / 10;
+    const totalDough = Math.round(totalFlour + totalWater + totalLevain + totalSalt);
+    const perLoafWeight = Math.round(totalDough / loaves);
+
+    document.getElementById('hyd-out-flour').textContent = `${totalFlour} g`;
+    document.getElementById('hyd-out-water').textContent = `${totalWater} g`;
+    document.getElementById('hyd-out-levain').textContent = `${totalLevain} g`;
+    document.getElementById('hyd-out-salt').textContent = `${totalSalt} g`;
+    document.getElementById('hyd-out-total').textContent = `${totalDough} g`;
+    document.getElementById('hyd-out-perloaf').textContent = `${perLoafWeight} g / loaf`;
+
+    let styleNote = 'Balanced Artisan Country Boule (ideal for 9" round or 10" oval banneton).';
+    if (waterPct < 68) styleNote = 'Stiff / Beginner-Friendly Dough — holds tight shape easily with minimal sticking.';
+    else if (waterPct >= 80) styleNote = 'High-Hydration Open Crumb — use a linen-lined banneton dusted with rice flour and coil folds.';
+
+    let vesselRec = 'Lodge 5-Quart Cast Iron Double Dutch Oven';
+    let vesselUrl = 'https://link.amazon/B0gZd8KJ7';
+    let basketRec = '9" Round or 10" Oval Banneton (DOYOLLA 2-Pack)';
+    if (perLoafWeight >= 1000) {
+      vesselRec = 'Lodge 6-Qt Enameled Dutch Oven';
+      vesselUrl = 'https://link.amazon/B0jlGB6Te';
+      basketRec = '10" Oval Banneton (Saint Germain / Superbaking)';
+    }
+
+    document.getElementById('hyd-style-note').innerHTML =
+      `<p><strong>Dough Style (${waterPct}% Hydration):</strong> ${escapeHtml(styleNote)}</p>` +
+      `<p class="mt-1"><strong>Recommended Gear Sizing:</strong> ${escapeHtml(basketRec)} &bull; <strong>${escapeHtml(vesselRec)}</strong>.</p>`;
+    const vesselBtn = document.getElementById('hyd-vessel-btn');
+    if (vesselBtn) {
+      vesselBtn.href = vesselUrl;
+      vesselBtn.textContent = `View ${perLoafWeight >= 1000 ? '6-Qt Enameled' : '5-Qt Double Dutch'} on Amazon →`;
+    }
+  }
+
+  [hydFlour, hydWaterPct, hydLevainPct, hydSaltPct, hydLoaves].forEach((el) => {
+    if (el) el.addEventListener('input', runHydrationCalc);
+  });
+
+  // Print buttons
+  document.querySelectorAll('.btn-print-page').forEach((btn) => {
+    btn.addEventListener('click', () => window.print());
+  });
+
+  // -------------------------------------------------------------------------
+  // 6. Filter, Sort & Unit Switcher Event Listeners
+  // -------------------------------------------------------------------------
   document.querySelectorAll('#category-filters button').forEach((btn) => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('#category-filters button').forEach((b) => {
+        const isEss = b.getAttribute('data-filter') === 'essentials';
         b.setAttribute('aria-pressed', 'false');
-        b.className = 'filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border transition bg-white text-stone-700 border-stone-300 hover:bg-stone-50';
+        b.className = isEss
+          ? 'filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border transition bg-amber-50 text-amber-900 border-amber-300 hover:bg-amber-100'
+          : 'filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border transition bg-white text-stone-700 border-stone-300 hover:bg-stone-50';
       });
       btn.setAttribute('aria-pressed', 'true');
       btn.className = 'filter-btn active px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border transition bg-brand-900 text-white border-brand-900';
@@ -405,7 +620,7 @@
     });
   });
 
-  function setUnit(unit) {
+  function setUnit(unit, shouldConvertInputs = true) {
     if (currentUnit === unit) return;
     currentUnit = unit;
     if (imperialBtn && metricBtn) {
@@ -419,9 +634,10 @@
         ? 'px-2.5 py-1 text-xs font-semibold rounded-md transition bg-white text-brand-900 shadow-sm'
         : 'px-2.5 py-1 text-xs font-semibold rounded-md transition text-stone-600 hover:text-brand-900';
     }
-    convertCalculatorInputs(unit);
+    if (shouldConvertInputs) convertCalculatorInputs(unit);
     renderViews();
     runCalculator();
+    runSchedulePlanner();
   }
 
   if (imperialBtn) imperialBtn.addEventListener('click', () => setUnit('imperial'));
@@ -463,6 +679,9 @@
 
   // Initial render
   updateFilterCounts();
+  applyUrlParams();
   renderViews();
   runCalculator();
+  runSchedulePlanner();
+  runHydrationCalc();
 })();
