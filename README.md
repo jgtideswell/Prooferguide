@@ -7,7 +7,7 @@ Static site for prooferguide.com (GitHub Pages, custom domain via `CNAME`).
 | What | Where |
 | --- | --- |
 | Comparison matrix products | `src/data/products.json` |
-| All 30 guides (content, FAQs, product cards, categories) | `src/data/guides.json` |
+| All guides (content, FAQs, product cards, categories) | `src/data/guides.json` |
 | Shared `<head>`, header, footer, consent banner | `scripts/templates.js` |
 | Page generator | `scripts/build.js` |
 | Homepage matrix + DDT calculator logic | `assets/home.js` |

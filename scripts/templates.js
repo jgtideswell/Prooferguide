@@ -1,5 +1,3 @@
-const guidesData = require('../src/data/guides.json');
-const GUIDE_COUNT = guidesData.length;
 const SITE_ORIGIN = 'https://prooferguide.com';
 const OG_IMAGE = `${SITE_ORIGIN}/assets/og-image.png`;
 const LOGO_PNG = `${SITE_ORIGIN}/assets/logo.png`;
@@ -119,7 +117,7 @@ function renderHeader(activeSection = 'home') {
           </a>
           <a href="/#buying-guide" class="${navClass('buying-guide')}">Buyer's Guide</a>
           <a href="/guides/" class="${activeSection === 'guides' ? 'bg-brand-accent text-white' : 'text-brand-700 bg-brand-100 hover:bg-brand-200'} px-3.5 py-1.5 rounded-lg font-bold transition-colors">
-            ${GUIDE_COUNT} Guides &rarr;
+            Guides &rarr;
           </a>
         </nav>
 
@@ -147,7 +145,7 @@ function renderHeader(activeSection = 'home') {
       <a href="/#calculator" class="block px-3 py-2 rounded-lg text-sm font-medium text-stone-800 hover:bg-brand-50 hover:text-brand-600">DDT &amp; Proofing Time Calculator</a>
       <a href="/#buying-guide" class="block px-3 py-2 rounded-lg text-sm font-medium text-stone-800 hover:bg-brand-50 hover:text-brand-600">Buyer's Guide &amp; FAQs</a>
       <a href="/about.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-stone-800 hover:bg-brand-50 hover:text-brand-600">About &amp; Methodology</a>
-      <a href="/guides/" class="block px-3 py-2 rounded-lg text-sm font-bold text-brand-700 bg-brand-50 hover:bg-brand-100">All ${GUIDE_COUNT} Proofing Guides &rarr;</a>
+      <a href="/guides/" class="block px-3 py-2 rounded-lg text-sm font-bold text-brand-700 bg-brand-50 hover:bg-brand-100">Proofing Guides &rarr;</a>
     </nav>
   </header>`;
 }
@@ -194,7 +192,7 @@ function renderFooter() {
           <h2 class="text-xs font-bold text-white uppercase tracking-wider mb-3">Site &amp; Legal</h2>
           <ul class="space-y-2 text-sm">
             <li><a href="/" class="text-stone-300 hover:text-white transition-colors">Home</a></li>
-            <li><a href="/guides/" class="text-stone-300 hover:text-white transition-colors">Complete Guides Index (${GUIDE_COUNT})</a></li>
+            <li><a href="/guides/" class="text-stone-300 hover:text-white transition-colors">Proofing Guides Directory</a></li>
             <li><a href="/about.html" class="text-stone-300 hover:text-white transition-colors">About &amp; Methodology</a></li>
             <li><a href="/privacy-policy.html" class="text-stone-300 hover:text-white transition-colors">Privacy Policy</a></li>
             <li><a href="/terms.html" class="text-stone-300 hover:text-white transition-colors">Terms of Use</a></li>
