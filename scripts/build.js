@@ -786,21 +786,21 @@ ${renderHeader('home')}
           </h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
             <figure class="bg-white rounded-xl border border-stone-200 overflow-hidden shadow-sm">
-              <img src="/assets/photos/dough-temp-probe.jpg" alt="Probing internal sourdough dough temperature at 76.2°F inside a clear graduated polycarbonate bulk fermentation container" width="1280" height="720" loading="lazy" class="w-full aspect-video object-cover">
+              <img src="/assets/photos/dough-temp-probe.jpg" alt="Checking sourdough dough temperature with a digital probe" width="1280" height="720" loading="lazy" class="w-full aspect-video object-cover">
               <figcaption class="p-3.5 text-xs text-stone-600 leading-relaxed">
                 <strong class="text-brand-900 block mb-0.5">1. Verify Core Dough Temp</strong>
                 Measure internal dough temperature right after mixing to dial in your <a href="/guides/desired-dough-temperature-ddt-calculator-guide.html" class="text-brand-600 font-semibold underline hover:text-brand-700">DDT target</a>.
               </figcaption>
             </figure>
             <figure class="bg-white rounded-xl border border-stone-200 overflow-hidden shadow-sm">
-              <img src="/assets/photos/rattan-banneton-proofing.jpg" alt="Rice-flour-dusted sourdough boule resting in a coiled natural rattan banneton proofing basket next to a walnut UFO bread lame" width="1280" height="720" loading="lazy" class="w-full aspect-video object-cover">
+              <img src="/assets/photos/rattan-banneton-proofing.jpg" alt="Sourdough boule proofing in a rattan banneton" width="1280" height="720" loading="lazy" class="w-full aspect-video object-cover">
               <figcaption class="p-3.5 text-xs text-stone-600 leading-relaxed">
                 <strong class="text-brand-900 block mb-0.5">2. Shaped Proof &amp; Cold Retard</strong>
                 Support high-hydration dough in a <a href="/guides/banneton-proofing-basket-sizing-care-guide.html" class="text-brand-600 font-semibold underline hover:text-brand-700">properly sized rattan banneton</a> dusted with rice flour.
               </figcaption>
             </figure>
             <figure class="bg-white rounded-xl border border-stone-200 overflow-hidden shadow-sm">
-              <img src="/assets/photos/artisan-sourdough-crumb.jpg" alt="Freshly baked artisan sourdough boule sliced open on an oak board showing open honeycomb crumb and blistered ear" width="1280" height="720" loading="lazy" class="w-full aspect-video object-cover">
+              <img src="/assets/photos/artisan-sourdough-crumb.jpg" alt="Sliced sourdough loaf showing open crumb" width="1280" height="720" loading="lazy" class="w-full aspect-video object-cover">
               <figcaption class="p-3.5 text-xs text-stone-600 leading-relaxed">
                 <strong class="text-brand-900 block mb-0.5">3. Steam-Trapped Oven Spring</strong>
                 Bake in a preheated <a href="/guides/lodge-5-quart-double-dutch-oven-vs-6-quart-enameled-sourdough.html" class="text-brand-600 font-semibold underline hover:text-brand-700">cast-iron Dutch oven</a> for maximum ear lift and open crumb.
@@ -1140,28 +1140,28 @@ function buildGuidePage(g) {
   const GUIDE_PHOTO_MAP = {
     'desired-dough-temperature-ddt-calculator-guide.html': {
       src: '/assets/photos/dough-temp-probe.jpg',
-      alt: 'Instant-read thermometer probing internal sourdough dough temperature inside a clear graduated polycarbonate bulk fermentation container',
-      caption: 'Checking core dough temperature inside a graduated Cambro tub to verify Desired Dough Temperature (DDT) accuracy.'
+      alt: 'Digital thermometer checking sourdough dough temperature',
+      caption: 'Check the center of your dough right after mixing to confirm you hit your target DDT.'
     },
     'banneton-proofing-basket-sizing-care-guide.html': {
       src: '/assets/photos/rattan-banneton-proofing.jpg',
-      alt: 'Rice-flour-dusted sourdough boule resting in a coiled natural rattan banneton proofing basket next to a walnut UFO bread lame',
-      caption: 'Natural coiled rattan banneton dusted with rice flour supporting a shaped high-hydration boule before scoring.'
+      alt: 'Sourdough boule proofing in a rattan banneton',
+      caption: 'Dust your banneton lightly with rice flour so high-hydration dough releases cleanly before scoring.'
     },
     'superbaking-kit-vs-saint-germain-doyolla-bannetons.html': {
       src: '/assets/photos/rattan-banneton-proofing.jpg',
-      alt: 'Natural rattan banneton proofing basket dusted with rice flour beside a wooden UFO bread lame',
-      caption: 'Rattan cane rings wick surface moisture during cold retarding for clean release and crisp scoring.'
+      alt: 'Rattan banneton basket with proofing sourdough',
+      caption: 'Breathable rattan draws away excess surface moisture during an overnight cold retard.'
     },
     'lodge-5-quart-double-dutch-oven-vs-6-quart-enameled-sourdough.html': {
       src: '/assets/photos/artisan-sourdough-crumb.jpg',
-      alt: 'Freshly baked artisan sourdough boule sliced open showing open honeycomb crumb and blistered golden ear',
-      caption: 'Open honeycomb crumb and blistered crust achieved via high-steam cast-iron Dutch oven baking.'
+      alt: 'Sliced sourdough loaf showing open crumb',
+      caption: 'Trapping steam inside cast iron during the first 20 minutes gives you a taller ear and an open crumb.'
     },
     'silicone-dutch-oven-bread-sling-vs-parchment-paper.html': {
       src: '/assets/photos/artisan-sourdough-crumb.jpg',
-      alt: 'Freshly baked artisan sourdough boule with golden blistered crust sliced open on an oak board',
-      caption: 'Clean transfer into a preheated 475°F Dutch oven preserves delicate proofed gas structure for taller oven spring.'
+      alt: 'Freshly baked sourdough loaf sliced in half',
+      caption: 'Lowering dough smoothly into a hot Dutch oven keeps your proofed loaf from deflating.'
     }
   };
   const guidePhoto = GUIDE_PHOTO_MAP[g.slug] || null;
@@ -1591,16 +1591,16 @@ ${renderHeader('about')}
 
         <div class="not-prose grid grid-cols-1 sm:grid-cols-3 gap-4 my-8">
           <figure class="bg-brand-50 rounded-xl border border-stone-200 overflow-hidden">
-            <img src="/assets/photos/dough-temp-probe.jpg" alt="Measuring core sourdough temperature in a graduated bulk fermentation tub" width="1280" height="720" loading="lazy" class="w-full aspect-video object-cover">
-            <figcaption class="p-2.5 text-[11px] text-stone-600">Core dough temperature verification (DDT)</figcaption>
+            <img src="/assets/photos/dough-temp-probe.jpg" alt="Checking sourdough dough temperature" width="1280" height="720" loading="lazy" class="w-full aspect-video object-cover">
+            <figcaption class="p-2.5 text-[11px] text-stone-600">Checking internal dough temperature (DDT)</figcaption>
           </figure>
           <figure class="bg-brand-50 rounded-xl border border-stone-200 overflow-hidden">
-            <img src="/assets/photos/rattan-banneton-proofing.jpg" alt="Shaped sourdough boule in a coiled rattan banneton beside a walnut UFO bread lame" width="1280" height="720" loading="lazy" class="w-full aspect-video object-cover">
-            <figcaption class="p-2.5 text-[11px] text-stone-600">Banneton moisture wicking &amp; lame scoring</figcaption>
+            <img src="/assets/photos/rattan-banneton-proofing.jpg" alt="Sourdough proofing in a rattan banneton" width="1280" height="720" loading="lazy" class="w-full aspect-video object-cover">
+            <figcaption class="p-2.5 text-[11px] text-stone-600">Cold-retarding in rattan bannetons</figcaption>
           </figure>
           <figure class="bg-brand-50 rounded-xl border border-stone-200 overflow-hidden">
-            <img src="/assets/photos/artisan-sourdough-crumb.jpg" alt="Freshly baked artisan sourdough boule sliced open showing open honeycomb crumb" width="1280" height="720" loading="lazy" class="w-full aspect-video object-cover">
-            <figcaption class="p-2.5 text-[11px] text-stone-600">Fermentation &amp; steam-baked crumb results</figcaption>
+            <img src="/assets/photos/artisan-sourdough-crumb.jpg" alt="Sliced sourdough loaf with open crumb" width="1280" height="720" loading="lazy" class="w-full aspect-video object-cover">
+            <figcaption class="p-2.5 text-[11px] text-stone-600">Evaluating oven spring and crumb structure</figcaption>
           </figure>
         </div>
 
