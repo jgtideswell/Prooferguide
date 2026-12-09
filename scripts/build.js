@@ -487,14 +487,14 @@ ${renderHeader('home')}
             </div>
 
             <div class="border-l-2 border-brand-accent pl-4">
-              <h4 class="font-bold text-sm text-brand-900">3. Insulated Multi-Layer Fabric Boxes (e.g., GIYUDOT, LuxDuo, DEVA FRONSA)</h4>
+              <h4 class="font-bold text-sm text-brand-900">3. Collapsible Fabric Proofing Boxes &amp; Controlled Heat Mats (e.g., GIYUDOT 36L, VIVOSUN, AC Infinity)</h4>
               <p class="text-xs sm:text-sm text-stone-700 mt-1 leading-relaxed">
-                Budget-friendly collapsible boxes pairing pearl cotton insulation and reflective lining with 3-zone PTC heating elements across 34–36L interior volumes.
+                Budget-conscious options pairing insulated fabric chambers or waterproof far-infrared seedling mats with digital thermostats to warm dough steadily in cold kitchens without spending $200+.
               </p>
             </div>
 
             <div class="border-l-2 border-brand-accent pl-4">
-              <h4 class="font-bold text-sm text-brand-900">4. Airtight Dough Trays &amp; Bulk Tubs (e.g., DoughMate, Chef Pomodoro, Brød &amp; Taylor 6L)</h4>
+              <h4 class="font-bold text-sm text-brand-900">4. Airtight Dough Trays &amp; Bulk Tubs (e.g., DoughMate, Ooni, Chef Pomodoro, Cambro, Brød &amp; Taylor 6L)</h4>
               <p class="text-xs sm:text-sm text-stone-700 mt-1 leading-relaxed">
                 Essential for Neapolitan pizza dough, focaccia, and multi-loaf artisan baking—trapping dough moisture mechanically during ambient proofing or 24-to-72 hour cold fridge ferments.
               </p>
